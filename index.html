@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vanessa Adjei — Developer Rate Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Syne:wght@500;600;700;800&family=Work+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true">
+    <div class="atmosphere__wash"></div>
+    <div class="atmosphere__grid"></div>
+    <div class="atmosphere__orb atmosphere__orb--a" data-parallax="0.03"></div>
+    <div class="atmosphere__orb atmosphere__orb--b" data-parallax="-0.02"></div>
+    <div class="atmosphere__orb atmosphere__orb--c" data-parallax="0.04"></div>
+  </div>
+
+  <div class="scroll-progress" aria-hidden="true"><span class="scroll-progress__bar"></span></div>
+
+  <header class="hero">
+    <p class="hero__meta">
+      <span class="hero__meta-label">Rate card</span>
+      <span class="hero__meta-year">2026</span>
+    </p>
+
+    <h1 class="hero__brand">Vanessa Adjei</h1>
+
+    <p class="hero__headline">Software developer for product teams who need clarity, craft, and delivery.</p>
+
+    <p class="hero__lede">
+      I design, build, and ship web and mobile products — from early prototypes to production systems that stay maintainable.
+    </p>
+
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="#rates">View rates</a>
+      <a class="btn btn--ghost" href="#contact">Start a project</a>
+    </div>
+
+    <ul class="hero__proof" aria-label="Highlights">
+      <li>Based in Ghana</li>
+      <li>Web &amp; mobile</li>
+      <li>Scoped before build</li>
+    </ul>
+
+    <div class="hero__visual" aria-hidden="true">
+      <pre class="code-plane" id="code-plane"><code><span class="c-kw">const</span> quote = {
+  types: [<span class="c-str" id="code-types">"landing"</span>],
+  size: <span class="c-str" id="code-size">"small"</span>,
+  total: <span class="c-num" id="code-total">"GH¢6,000 – GH¢12,000"</span>,
+};</code></pre>
+    </div>
+  </header>
+
+  <main>
+    <section class="section rates reveal" id="rates">
+      <div class="section__intro reveal-child">
+        <h2 class="section__title">Project pricing</h2>
+        <p class="section__lede">Rates depend on what you’re building and how large it is. Select one or more project types, then a size, for a starting range — final quotes follow a written scope.</p>
+      </div>
+
+      <div class="estimator reveal-child" id="estimator">
+        <div class="estimator__controls">
+          <fieldset class="choice-set">
+            <legend>Project type <span class="choice-set__hint">Select all that apply</span></legend>
+            <div class="choice-set__options" role="group" aria-label="Project types">
+              <button type="button" class="choice is-active" data-type="landing" aria-pressed="true">Landing / marketing</button>
+              <button type="button" class="choice" data-type="mvp" aria-pressed="false">MVP / web app</button>
+              <button type="button" class="choice" data-type="mobile" aria-pressed="false">Mobile app</button>
+              <button type="button" class="choice" data-type="api" aria-pressed="false">API / backend</button>
+              <button type="button" class="choice" data-type="redesign" aria-pressed="false">Redesign / refactor</button>
+              <button type="button" class="choice" data-type="integration" aria-pressed="false">Integrations</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="choice-set">
+            <legend>Project size</legend>
+            <div class="choice-set__options" role="radiogroup" aria-label="Project size">
+              <button type="button" class="choice is-active" data-size="small" aria-pressed="true">Small</button>
+              <button type="button" class="choice" data-size="medium" aria-pressed="false">Medium</button>
+              <button type="button" class="choice" data-size="large" aria-pressed="false">Large</button>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="estimator__result" aria-live="polite">
+          <p class="estimator__label" id="estimate-label">Landing / marketing · Small</p>
+          <p class="estimator__total-label" id="estimate-total-label">Starting range</p>
+          <p class="estimator__range">
+            <span class="amount" id="estimate-range">GH¢6,000 – GH¢12,000</span>
+          </p>
+          <p class="estimator__breakdown" id="estimate-breakdown" hidden></p>
+          <p class="estimator__note" id="estimate-note">A focused page or short site with clear copy and one primary conversion path.</p>
+          <p class="estimator__meta" id="estimate-meta">Typical timeline: 1–2 weeks · Often billed as a fixed project</p>
+          <p class="estimator__caveat" id="estimate-caveat" hidden>
+            Combined types show a stacked starting total. When workstreams share UI, auth, or backend, the final scoped quote is usually lower.
+          </p>
+        </div>
+      </div>
+
+      <div class="size-guide">
+        <h3 class="subsection__title">What size means</h3>
+        <div class="size-guide__list">
+          <article class="size-guide__item">
+            <h4>Small</h4>
+            <p>Narrow scope, few screens or endpoints, limited integrations. Usually 1–3 weeks.</p>
+          </article>
+          <article class="size-guide__item">
+            <h4>Medium</h4>
+            <p>Multiple flows, auth or data models, polished UI. Usually 3–6 weeks.</p>
+          </article>
+          <article class="size-guide__item">
+            <h4>Large</h4>
+            <p>Multi-role product surface, complex logic, several systems. Usually 6–12+ weeks.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="matrix-wrap">
+        <h3 class="subsection__title">Type × size ranges</h3>
+        <p class="matrix-note">All figures in Ghana cedis (GH¢). Ranges assume a clear brief. Ambiguity, rush timelines, or heavy design exploration sit above the band. Multi-type selections are a starting stack — shared work is priced once in the final quote.</p>
+        <div class="matrix-scroll" tabindex="0">
+          <table class="matrix">
+            <thead>
+              <tr>
+                <th scope="col">Type</th>
+                <th scope="col">Small</th>
+                <th scope="col">Medium</th>
+                <th scope="col">Large</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-matrix="landing">
+                <th scope="row">Landing / marketing</th>
+                <td data-size-col="small">GH¢6,000 – GH¢12,000</td>
+                <td data-size-col="medium">GH¢12,000 – GH¢22,000</td>
+                <td data-size-col="large">GH¢22,000 – GH¢40,000</td>
+              </tr>
+              <tr data-matrix="mvp">
+                <th scope="row">MVP / web app</th>
+                <td data-size-col="small">GH¢15,000 – GH¢28,000</td>
+                <td data-size-col="medium">GH¢28,000 – GH¢55,000</td>
+                <td data-size-col="large">GH¢55,000 – GH¢120,000+</td>
+              </tr>
+              <tr data-matrix="mobile">
+                <th scope="row">Mobile app</th>
+                <td data-size-col="small">GH¢18,000 – GH¢35,000</td>
+                <td data-size-col="medium">GH¢35,000 – GH¢70,000</td>
+                <td data-size-col="large">GH¢70,000 – GH¢150,000+</td>
+              </tr>
+              <tr data-matrix="api">
+                <th scope="row">API / backend</th>
+                <td data-size-col="small">GH¢12,000 – GH¢22,000</td>
+                <td data-size-col="medium">GH¢22,000 – GH¢45,000</td>
+                <td data-size-col="large">GH¢45,000 – GH¢90,000+</td>
+              </tr>
+              <tr data-matrix="redesign">
+                <th scope="row">Redesign / refactor</th>
+                <td data-size-col="small">GH¢10,000 – GH¢18,000</td>
+                <td data-size-col="medium">GH¢18,000 – GH¢40,000</td>
+                <td data-size-col="large">GH¢40,000 – GH¢80,000+</td>
+              </tr>
+              <tr data-matrix="integration">
+                <th scope="row">Integrations</th>
+                <td data-size-col="small">GH¢8,000 – GH¢15,000</td>
+                <td data-size-col="medium">GH¢15,000 – GH¢32,000</td>
+                <td data-size-col="large">GH¢32,000 – GH¢65,000+</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section engagement reveal" id="engagement">
+      <div class="section__intro reveal-child">
+        <h2 class="section__title">Engagement models</h2>
+        <p class="section__lede">When a fixed project range isn’t the right fit, we can work by time instead.</p>
+      </div>
+
+      <div class="rate-list">
+        <article class="rate-row" style="--i: 0">
+          <div class="rate-row__label">
+            <h3>Hourly</h3>
+            <p>Consulting, pair sessions, audits, and short bursts of focused work.</p>
+          </div>
+          <div class="rate-row__price">
+            <span class="amount">GH¢400</span>
+            <span class="unit">/ hour</span>
+          </div>
+          <ul class="rate-row__points">
+            <li>2-hour minimum</li>
+            <li>Best for unclear or evolving scope</li>
+            <li>Written notes after each session</li>
+          </ul>
+        </article>
+
+        <article class="rate-row" style="--i: 1">
+          <div class="rate-row__label">
+            <h3>Weekly sprint</h3>
+            <p>Dedicated build time for a defined slice of product work.</p>
+          </div>
+          <div class="rate-row__price">
+            <span class="amount">GH¢12,000</span>
+            <span class="unit">/ week</span>
+          </div>
+          <ul class="rate-row__points">
+            <li>~32 hours of focused delivery</li>
+            <li>Good for medium projects in phases</li>
+            <li>Demo and handoff notes at end</li>
+          </ul>
+        </article>
+
+        <article class="rate-row rate-row--featured" style="--i: 2">
+          <div class="rate-row__label">
+            <p class="rate-row__tag">Best for ongoing product work</p>
+            <h3>Monthly retainer</h3>
+            <p>A standing slot on the team — features, fixes, and technical direction.</p>
+          </div>
+          <div class="rate-row__price">
+            <span class="amount">GH¢28,000</span>
+            <span class="unit">/ month</span>
+          </div>
+          <ul class="rate-row__points">
+            <li>~80 hours reserved each month</li>
+            <li>Ideal for large or evolving products</li>
+            <li>Priority scheduling</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section proof reveal" id="proof">
+      <div class="section__intro reveal-child">
+        <h2 class="section__title">How I work in practice</h2>
+        <p class="section__lede">A rate card without proof is just numbers. Here’s what clients can expect when we collaborate.</p>
+      </div>
+
+      <div class="proof-grid">
+        <article class="proof-item reveal-child" style="--i: 0">
+          <h3>Stack</h3>
+          <p>TypeScript, React / Next.js, Flutter / React Native, Node APIs, auth, and production handoff.</p>
+        </article>
+        <article class="proof-item reveal-child" style="--i: 1">
+          <h3>Delivery style</h3>
+          <p>Written scope up front, regular demos, async updates, and code that lives in your repos.</p>
+        </article>
+        <article class="proof-item reveal-child" style="--i: 2">
+          <h3>Best fit</h3>
+          <p>Startups and product teams in Ghana who need a reliable builder for web, mobile, or both.</p>
+        </article>
+      </div>
+
+      <p class="proof-links reveal-child">
+        <a class="btn btn--ghost" href="mailto:vanessaa.aadjei@gmail.com?subject=Portfolio%20request">Request portfolio samples</a>
+      </p>
+    </section>
+
+    <section class="section services reveal" id="services">
+      <div class="section__intro reveal-child">
+        <h2 class="section__title">What I take on</h2>
+        <p class="section__lede">Full-stack product engineering with a bias toward clear interfaces and reliable delivery.</p>
+      </div>
+
+      <ul class="service-list">
+        <li class="reveal-child" style="--i: 0">
+          <span class="service-list__name">Web applications</span>
+          <span class="service-list__desc">React / Next.js, TypeScript, thoughtful UI engineering</span>
+        </li>
+        <li class="reveal-child" style="--i: 1">
+          <span class="service-list__name">Mobile apps</span>
+          <span class="service-list__desc">Flutter / React Native, iOS &amp; Android, store-ready builds</span>
+        </li>
+        <li class="reveal-child" style="--i: 2">
+          <span class="service-list__name">APIs &amp; backends</span>
+          <span class="service-list__desc">REST/GraphQL, auth, data models, integrations</span>
+        </li>
+        <li class="reveal-child" style="--i: 3">
+          <span class="service-list__name">Product foundations</span>
+          <span class="service-list__desc">Architecture, MVP scoping, technical roadmaps</span>
+        </li>
+        <li class="reveal-child" style="--i: 4">
+          <span class="service-list__name">Code health</span>
+          <span class="service-list__desc">Reviews, refactors, performance, and testing strategy</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section process reveal" id="process">
+      <div class="section__intro reveal-child">
+        <h2 class="section__title">How we work</h2>
+        <p class="section__lede">Simple process, clear ownership, no mystery around scope or timeline.</p>
+      </div>
+
+      <ol class="steps">
+        <li class="reveal-child" style="--i: 0">
+          <span class="steps__num">01</span>
+          <div>
+            <h3>Discovery call</h3>
+            <p>We align on problem, constraints, and what “done” looks like.</p>
+          </div>
+        </li>
+        <li class="reveal-child" style="--i: 1">
+          <span class="steps__num">02</span>
+          <div>
+            <h3>Proposal</h3>
+            <p>You get a written scope with project type, size band, timeline, and price — before any build starts.</p>
+          </div>
+        </li>
+        <li class="reveal-child" style="--i: 2">
+          <span class="steps__num">03</span>
+          <div>
+            <h3>Build &amp; ship</h3>
+            <p>Regular demos, async updates, and code you can own after handoff.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section terms reveal" id="terms">
+      <div class="section__intro reveal-child">
+        <h2 class="section__title">Terms</h2>
+        <p class="section__lede">Straight talk so collaboration stays easy.</p>
+      </div>
+
+      <dl class="terms-grid">
+        <div class="reveal-child" style="--i: 0">
+          <dt>Payment</dt>
+          <dd>50% to start on fixed projects; retainers billed monthly in advance. Net 14. Accept Mobile Money and bank transfer.</dd>
+        </div>
+        <div class="reveal-child" style="--i: 1">
+          <dt>Scope &amp; size</dt>
+          <dd>Quotes lock to an agreed type and size. Multi-type work is scoped together — overlapping pieces aren’t billed twice.</dd>
+        </div>
+        <div class="reveal-child" style="--i: 2">
+          <dt>Revisions</dt>
+          <dd>Scoped work includes one revision round. Extra scope is estimated before it begins.</dd>
+        </div>
+        <div class="reveal-child" style="--i: 3">
+          <dt>Ownership</dt>
+          <dd>You own the deliverables once invoices are paid. Source stays in your repos.</dd>
+        </div>
+        <div class="reveal-child" style="--i: 4">
+          <dt>Availability</dt>
+          <dd>Typical response within one business day. Standard hours: weekdays.</dd>
+        </div>
+        <div class="reveal-child" style="--i: 5">
+          <dt>Rush &amp; after-hours</dt>
+          <dd>Tight deadlines or evening/weekend work are quoted separately — usually +25–40% depending on timeline.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="section contact reveal" id="contact">
+      <h2 class="contact__brand reveal-child">Vanessa Adjei</h2>
+      <p class="contact__headline reveal-child">Ready when you are.</p>
+      <p class="contact__lede reveal-child">Tell me the project type(s), rough size, timeline, and any rush needs — I’ll come back with a scoped range.</p>
+      <div class="contact__actions reveal-child">
+        <a class="btn btn--primary" href="mailto:vanessaa.aadjei@gmail.com">Email Vanessa</a>
+        <a class="btn btn--ghost" href="#rates">Back to pricing</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Vanessa Adjei · Developer rate card</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
