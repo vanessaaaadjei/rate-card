@@ -91,15 +91,24 @@ const sizeLabels = {
   large: "Large",
 };
 
+const sizeKeys = ["small", "medium", "large"];
 const typeOrder = ["landing", "mvp", "mobile", "api", "redesign", "integration"];
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const MAX_TIMELINE_WEEKS = 16;
 
 let selectedTypes = new Set(["landing"]);
 let selectedSize = "small";
+let compareMode = false;
+let currentMin = 6000;
+let currentMax = 12000;
+let animFrame = null;
 
 const labelEl = document.getElementById("estimate-label");
 const totalLabelEl = document.getElementById("estimate-total-label");
 const rangeEl = document.getElementById("estimate-range");
+const minEl = document.getElementById("estimate-min");
+const maxEl = document.getElementById("estimate-max");
+const plusEl = document.getElementById("estimate-plus");
 const breakdownEl = document.getElementById("estimate-breakdown");
 const noteEl = document.getElementById("estimate-note");
 const metaEl = document.getElementById("estimate-meta");
@@ -110,6 +119,16 @@ const codeTypes = document.getElementById("code-types");
 const codeSize = document.getElementById("code-size");
 const codeTotal = document.getElementById("code-total");
 const progressBar = document.querySelector(".scroll-progress__bar");
+const sizeRange = document.getElementById("size-range");
+const compareToggle = document.getElementById("compare-toggle");
+const comparePanel = document.getElementById("compare-panel");
+const timelineFill = document.getElementById("timeline-fill");
+const timelineLabel = document.getElementById("timeline-label");
+const stickyEstimate = document.getElementById("sticky-estimate");
+const stickyLabel = document.getElementById("sticky-label");
+const stickyPrice = document.getElementById("sticky-price");
+const themeToggle = document.getElementById("theme-toggle");
+const estimator = document.getElementById("estimator");
 
 function formatMoney(value) {
   return `GH¢${Math.round(value).toLocaleString("en-GH")}`;
@@ -133,6 +152,79 @@ function pulse(el, className) {
   el.classList.add(className);
 }
 
+function easeOutCubic(t) {
+  return 1 - Math.pow(1 - t, 3);
+}
+
+function animateMoney(fromMin, fromMax, toMin, toMax, openEnded) {
+  if (!minEl || !maxEl) return;
+
+  if (prefersReducedMotion) {
+    minEl.textContent = formatMoney(toMin);
+    maxEl.textContent = formatMoney(toMax);
+    if (plusEl) plusEl.hidden = !openEnded;
+    currentMin = toMin;
+    currentMax = toMax;
+    return;
+  }
+
+  if (animFrame) cancelAnimationFrame(animFrame);
+  const duration = 420;
+  const start = performance.now();
+
+  function tick(now) {
+    const t = Math.min(1, (now - start) / duration);
+    const e = easeOutCubic(t);
+    const min = fromMin + (toMin - fromMin) * e;
+    const max = fromMax + (toMax - fromMax) * e;
+    minEl.textContent = formatMoney(min);
+    maxEl.textContent = formatMoney(max);
+    if (plusEl) plusEl.hidden = !openEnded;
+
+    if (t < 1) {
+      animFrame = requestAnimationFrame(tick);
+    } else {
+      currentMin = toMin;
+      currentMax = toMax;
+      animFrame = null;
+    }
+  }
+
+  animFrame = requestAnimationFrame(tick);
+}
+
+function calcTotals(size) {
+  const types = typeOrder.filter((key) => selectedTypes.has(key));
+  const packs = types.map((key) => pricing[key]);
+  let min = 0;
+  let max = 0;
+  let weekMin = 0;
+  let weekMax = 0;
+  const lines = [];
+
+  packs.forEach((pack) => {
+    const [lo, hi] = pack.ranges[size];
+    const [wLo, wHi] = pack.weeks[size];
+    min += lo;
+    max += hi;
+    weekMin += wLo;
+    weekMax += wHi;
+    lines.push(`${pack.label}: ${formatRange(lo, hi, size === "large")}`);
+  });
+
+  return {
+    types,
+    packs,
+    min,
+    max,
+    weekMin,
+    weekMax,
+    lines,
+    openEnded: size === "large",
+    labels: packs.map((pack) => pack.label),
+  };
+}
+
 function syncMatrix() {
   document.querySelectorAll("[data-matrix]").forEach((row) => {
     const key = row.getAttribute("data-matrix");
@@ -148,7 +240,6 @@ function syncMatrix() {
 
 function syncCodePlane(totalText) {
   if (!codeTypes || !codeSize || !codeTotal) return;
-
   const types = typeOrder.filter((key) => selectedTypes.has(key));
   codeTypes.textContent = types.map((key) => `"${key}"`).join(", ");
   codeSize.textContent = `"${selectedSize}"`;
@@ -156,71 +247,110 @@ function syncCodePlane(totalText) {
   pulse(codePlane, "is-live");
 }
 
-function updateEstimate() {
-  const types = typeOrder.filter((key) => selectedTypes.has(key));
-  if (!types.length || !labelEl || !rangeEl || !noteEl || !metaEl) return;
-
-  const packs = types.map((key) => pricing[key]);
-  const labels = packs.map((pack) => pack.label);
-  const lines = [];
-
-  let min = 0;
-  let max = 0;
-  let weekMin = 0;
-  let weekMax = 0;
-
-  packs.forEach((pack) => {
-    const [lo, hi] = pack.ranges[selectedSize];
-    const [wLo, wHi] = pack.weeks[selectedSize];
-    min += lo;
-    max += hi;
-    weekMin += wLo;
-    weekMax += wHi;
-    lines.push(`${pack.label}: ${formatRange(lo, hi, selectedSize === "large")}`);
+function syncSizeSlider() {
+  if (!sizeRange) return;
+  const index = sizeKeys.indexOf(selectedSize);
+  sizeRange.value = String(index);
+  sizeRange.setAttribute("aria-valuetext", sizeLabels[selectedSize]);
+  document.querySelectorAll("[data-size-label]").forEach((label) => {
+    label.classList.toggle(
+      "is-active",
+      label.getAttribute("data-size-label") === selectedSize
+    );
   });
+}
 
-  const openEnded = selectedSize === "large";
-  const totalText = formatRange(min, max, openEnded);
+function syncTimeline(weekMin, weekMax) {
+  if (!timelineFill || !timelineLabel) return;
+  const weekLabel =
+    weekMax > 12 ? `${weekMin}–${weekMax}+ weeks` : `${weekMin}–${weekMax} weeks`;
+  timelineLabel.textContent = weekLabel;
+  const pct = Math.min(100, Math.max(8, (weekMax / MAX_TIMELINE_WEEKS) * 100));
+  timelineFill.style.width = `${pct}%`;
+}
 
-  labelEl.textContent = `${labels.join(" + ")} · ${sizeLabels[selectedSize]}`;
+function syncCompare() {
+  if (!comparePanel) return;
+  comparePanel.hidden = !compareMode;
+
+  sizeKeys.forEach((size) => {
+    const totals = calcTotals(size);
+    const priceEl = document.getElementById(`compare-${size}`);
+    const weeksEl = document.getElementById(`compare-${size}-weeks`);
+    const card = document.querySelector(`[data-compare="${size}"]`);
+    if (priceEl) {
+      priceEl.textContent = formatRange(totals.min, totals.max, totals.openEnded);
+    }
+    if (weeksEl) {
+      weeksEl.textContent =
+        totals.weekMax > 12
+          ? `${totals.weekMin}–${totals.weekMax}+ weeks`
+          : `${totals.weekMin}–${totals.weekMax} weeks`;
+    }
+    if (card) {
+      card.classList.toggle("is-current", size === selectedSize);
+    }
+  });
+}
+
+function syncSticky(label, totalText) {
+  if (stickyLabel) stickyLabel.textContent = label;
+  if (stickyPrice) stickyPrice.textContent = totalText;
+}
+
+function updateEstimate() {
+  const totals = calcTotals(selectedSize);
+  if (!totals.types.length || !labelEl || !noteEl || !metaEl) return;
+
+  const totalText = formatRange(totals.min, totals.max, totals.openEnded);
+  const shortLabel = `${totals.labels
+    .map((label) => label.split(" / ")[0])
+    .join(" + ")} · ${sizeLabels[selectedSize]}`;
+
+  labelEl.textContent = `${totals.labels.join(" + ")} · ${sizeLabels[selectedSize]}`;
   if (totalLabelEl) {
     totalLabelEl.textContent =
-      types.length > 1 ? "Starting total (before overlap)" : "Starting range";
+      totals.types.length > 1 ? "Starting total (before overlap)" : "Starting range";
   }
 
-  rangeEl.textContent = totalText;
+  animateMoney(currentMin, currentMax, totals.min, totals.max, totals.openEnded);
   pulse(rangeEl, "is-ticking");
   pulse(resultEl, "is-updating");
 
   if (breakdownEl) {
-    if (types.length > 1) {
+    if (totals.types.length > 1) {
       breakdownEl.hidden = false;
-      breakdownEl.textContent = lines.join(" · ");
+      breakdownEl.textContent = totals.lines.join(" · ");
     } else {
       breakdownEl.hidden = true;
       breakdownEl.textContent = "";
     }
   }
 
-  if (caveatEl) {
-    caveatEl.hidden = types.length < 2;
-  }
+  if (caveatEl) caveatEl.hidden = totals.types.length < 2;
 
-  if (types.length === 1) {
-    noteEl.textContent = packs[0].note[selectedSize];
+  if (totals.types.length === 1) {
+    noteEl.textContent = totals.packs[0].note[selectedSize];
   } else {
-    noteEl.textContent = `Stacked starting total for ${types.length} types at ${sizeLabels[selectedSize].toLowerCase()} size. Final scoped quote accounts for shared work.`;
+    noteEl.textContent = `Stacked starting total for ${totals.types.length} types at ${sizeLabels[selectedSize].toLowerCase()} size. Final scoped quote accounts for shared work.`;
   }
 
   const weekLabel =
-    weekMax > 12
-      ? `${weekMin}–${weekMax}+ weeks`
-      : `${weekMin}–${weekMax} weeks`;
+    totals.weekMax > 12
+      ? `${totals.weekMin}–${totals.weekMax}+ weeks`
+      : `${totals.weekMin}–${totals.weekMax} weeks`;
 
-  metaEl.textContent = `Typical timeline: ${weekLabel} · ${engagementHint(types.length, selectedSize)}`;
+  metaEl.textContent = `Typical timeline: ${weekLabel} · ${engagementHint(
+    totals.types.length,
+    selectedSize
+  )}`;
 
+  syncTimeline(totals.weekMin, totals.weekMax);
+  syncCompare();
+  syncSticky(shortLabel, totalText);
   syncMatrix();
   syncCodePlane(totalText);
+  syncSizeSlider();
 }
 
 document.querySelectorAll("[data-type]").forEach((button) => {
@@ -243,19 +373,59 @@ document.querySelectorAll("[data-type]").forEach((button) => {
   });
 });
 
-document.querySelectorAll("[data-size]").forEach((button) => {
-  button.addEventListener("click", () => {
-    const group = button.parentElement;
-    group.querySelectorAll(".choice").forEach((peer) => {
-      peer.classList.remove("is-active");
-      peer.setAttribute("aria-pressed", "false");
-    });
-    button.classList.add("is-active");
-    button.setAttribute("aria-pressed", "true");
-    selectedSize = button.getAttribute("data-size");
+if (sizeRange) {
+  sizeRange.addEventListener("input", () => {
+    selectedSize = sizeKeys[Number(sizeRange.value)] || "small";
+    updateEstimate();
+  });
+}
+
+document.querySelectorAll("[data-size-label]").forEach((label) => {
+  label.addEventListener("click", () => {
+    selectedSize = label.getAttribute("data-size-label") || "small";
     updateEstimate();
   });
 });
+
+if (compareToggle) {
+  compareToggle.addEventListener("change", () => {
+    compareMode = compareToggle.checked;
+    updateEstimate();
+  });
+}
+
+document.querySelectorAll("[data-compare]").forEach((card) => {
+  card.addEventListener("click", () => {
+    selectedSize = card.getAttribute("data-compare") || "small";
+    updateEstimate();
+  });
+});
+
+function setupTheme() {
+  if (!themeToggle) return;
+  const saved = localStorage.getItem("ratecard-theme");
+  applyTheme(saved === "dark" ? "dark" : "light");
+
+  themeToggle.addEventListener("click", () => {
+    const next =
+      document.documentElement.getAttribute("data-theme") === "dark"
+        ? "light"
+        : "dark";
+    applyTheme(next);
+    localStorage.setItem("ratecard-theme", next);
+  });
+}
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  if (!themeToggle) return;
+  const isDark = theme === "dark";
+  themeToggle.setAttribute(
+    "aria-label",
+    isDark ? "Switch to light theme" : "Switch to dark theme"
+  );
+  themeToggle.classList.toggle("is-dark", isDark);
+}
 
 function observeReveals() {
   const targets = [
@@ -295,7 +465,6 @@ function setupParallax() {
   let currentY = 0;
   let start = performance.now();
 
-  // JS drives orb motion so pointer parallax and float can combine.
   orbs.forEach((orb) => {
     orb.style.animation = "none";
   });
@@ -348,7 +517,35 @@ function setupScrollProgress() {
   update();
 }
 
+function setupStickyEstimate() {
+  if (!stickyEstimate || !estimator) return;
+
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      const pastEstimator = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+      stickyEstimate.classList.toggle("is-visible", pastEstimator);
+    },
+    { threshold: 0 }
+  );
+
+  observer.observe(estimator);
+
+  // Hide near contact so it doesn't cover the CTA
+  const contact = document.getElementById("contact");
+  if (contact) {
+    const contactObserver = new IntersectionObserver(
+      ([entry]) => {
+        stickyEstimate.classList.toggle("is-hidden-by-contact", entry.isIntersecting);
+      },
+      { threshold: 0.2 }
+    );
+    contactObserver.observe(contact);
+  }
+}
+
+setupTheme();
 updateEstimate();
 observeReveals();
 setupParallax();
 setupScrollProgress();
+setupStickyEstimate();

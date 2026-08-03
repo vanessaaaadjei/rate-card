@@ -24,6 +24,11 @@
 
   <div class="scroll-progress" aria-hidden="true"><span class="scroll-progress__bar"></span></div>
 
+  <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme" title="Toggle theme">
+    <span class="theme-toggle__icon" aria-hidden="true"></span>
+    <span class="theme-toggle__label">Theme</span>
+  </button>
+
   <header class="hero">
     <p class="hero__meta">
       <span class="hero__meta-label">Rate card</span>
@@ -88,11 +93,27 @@
 
           <fieldset class="choice-set">
             <legend>Project size</legend>
-            <div class="choice-set__options" role="radiogroup" aria-label="Project size">
-              <button type="button" class="choice is-active" data-size="small" aria-pressed="true">Small</button>
-              <button type="button" class="choice" data-size="medium" aria-pressed="false">Medium</button>
-              <button type="button" class="choice" data-size="large" aria-pressed="false">Large</button>
+            <div class="size-slider" id="size-slider">
+              <input
+                type="range"
+                id="size-range"
+                min="0"
+                max="2"
+                step="1"
+                value="0"
+                aria-valuetext="Small"
+                aria-label="Project size"
+              />
+              <div class="size-slider__labels" aria-hidden="true">
+                <span data-size-label="small" class="is-active">Small</span>
+                <span data-size-label="medium">Medium</span>
+                <span data-size-label="large">Large</span>
+              </div>
             </div>
+            <label class="compare-toggle">
+              <input type="checkbox" id="compare-toggle" />
+              <span>Compare sizes</span>
+            </label>
           </fieldset>
         </div>
 
@@ -100,16 +121,43 @@
           <p class="estimator__label" id="estimate-label">Landing / marketing · Small</p>
           <p class="estimator__total-label" id="estimate-total-label">Starting range</p>
           <p class="estimator__range">
-            <span class="amount" id="estimate-range">GH¢6,000 – GH¢12,000</span>
+            <span class="amount" id="estimate-range">
+              <span id="estimate-min">GH¢6,000</span>
+              <span class="amount__sep"> – </span>
+              <span id="estimate-max">GH¢12,000</span><span id="estimate-plus" hidden>+</span>
+            </span>
           </p>
+
+          <div class="timeline-bar" id="timeline-bar" aria-hidden="true">
+            <div class="timeline-bar__track">
+              <span class="timeline-bar__fill" id="timeline-fill"></span>
+            </div>
+            <p class="timeline-bar__label" id="timeline-label">1–3 weeks</p>
+          </div>
+
+          <div class="compare-panel" id="compare-panel" hidden>
+            <div class="compare-card" data-compare="small">
+              <h4>Small</h4>
+              <p class="compare-card__price" id="compare-small">—</p>
+              <p class="compare-card__weeks" id="compare-small-weeks">—</p>
+            </div>
+            <div class="compare-card" data-compare="medium">
+              <h4>Medium</h4>
+              <p class="compare-card__price" id="compare-medium">—</p>
+              <p class="compare-card__weeks" id="compare-medium-weeks">—</p>
+            </div>
+            <div class="compare-card" data-compare="large">
+              <h4>Large</h4>
+              <p class="compare-card__price" id="compare-large">—</p>
+              <p class="compare-card__weeks" id="compare-large-weeks">—</p>
+            </div>
+          </div>
+
           <p class="estimator__breakdown" id="estimate-breakdown" hidden></p>
-          <p class="estimator__note" id="estimate-note">A focused page or short site with clear copy and one primary
-            conversion path.</p>
-          <p class="estimator__meta" id="estimate-meta">Typical timeline: 1–3 weeks · Often billed as a fixed project
-          </p>
+          <p class="estimator__note" id="estimate-note">A focused page or short site with clear copy and one primary conversion path.</p>
+          <p class="estimator__meta" id="estimate-meta">Typical timeline: 1–3 weeks · Often billed as a fixed project</p>
           <p class="estimator__caveat" id="estimate-caveat" hidden>
-            Combined types show a stacked starting total. When workstreams share UI, auth, or backend, the final scoped
-            quote is usually lower.
+            Combined types show a stacked starting total. When workstreams share UI, auth, or backend, the final scoped quote is usually lower.
           </p>
         </div>
       </div>
@@ -390,6 +438,14 @@
   <footer class="footer">
     <p>© 2026 Vanessa Adjei · Developer rate card</p>
   </footer>
+
+  <aside class="sticky-estimate" id="sticky-estimate" aria-label="Current estimate">
+    <div class="sticky-estimate__copy">
+      <p class="sticky-estimate__label" id="sticky-label">Landing · Small</p>
+      <p class="sticky-estimate__price" id="sticky-price">GH¢6,000 – GH¢12,000</p>
+    </div>
+    <a class="btn btn--primary sticky-estimate__cta" href="#contact">Contact</a>
+  </aside>
 
   <script src="script.js"></script>
 </body>
