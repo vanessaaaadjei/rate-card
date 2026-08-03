@@ -6,7 +6,7 @@ const pricing = {
       medium: "Multi-section marketing site, a few templates, light animation, basic CMS or form flows.",
       large: "Larger site system, many pages/templates, richer motion, and content tooling.",
     },
-    weeks: { small: [1, 2], medium: [2, 4], large: [4, 8] },
+    weeks: { small: [1, 3], medium: [2, 4], large: [4, 8] },
     ranges: {
       small: [6000, 12000],
       medium: [12000, 22000],
