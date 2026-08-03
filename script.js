@@ -2,9 +2,14 @@ const pricing = {
   landing: {
     label: "Landing / marketing",
     note: {
-      small: "A focused page or short site with clear copy and one primary conversion path.",
-      medium: "Multi-section marketing site, a few templates, light animation, basic CMS or form flows.",
-      large: "Larger site system, many pages/templates, richer motion, and content tooling.",
+      small: "One page or a short site: hero, sections, form/CTA. Clear brief, little custom logic.",
+      medium: "Multi-page marketing site or template system — blog/CMS, light animation, a few form flows.",
+      large: "Full site system: many templates, content tooling, richer motion, campaigns, and ongoing structure.",
+    },
+    examples: {
+      small: "Single landing page, event page, waitlist site",
+      medium: "Company site (5–12 pages), blog + forms, campaign microsite set",
+      large: "Brand site system, many templates, localization, content ops",
     },
     weeks: { small: [1, 3], medium: [2, 4], large: [4, 8] },
     ranges: {
@@ -16,9 +21,14 @@ const pricing = {
   mvp: {
     label: "MVP / web app",
     note: {
-      small: "Core user flow, auth optional, essential screens only — enough to validate the idea.",
-      medium: "Multi-flow product with accounts, data models, and a polished UI ready for real users.",
-      large: "Multi-role product surface, complex business logic, and room to grow after launch.",
+      small: "One core loop only (e.g. sign up → do the main thing). Few screens. Auth optional. Built to validate, not scale forever.",
+      medium: "Real usable product: accounts, several flows, solid data model, polished UI for early customers.",
+      large: "Multi-role product with complex rules, admin tools, and room to grow after launch — usually phased.",
+    },
+    examples: {
+      small: "Idea prototype, single-feature web tool, internal CRUD app",
+      medium: "Customer MVP with auth, dashboard, core workflows",
+      large: "Multi-sided product, admin + user portals, complex business rules",
     },
     weeks: { small: [3, 5], medium: [5, 8], large: [8, 12] },
     ranges: {
@@ -30,9 +40,14 @@ const pricing = {
   mobile: {
     label: "Mobile app",
     note: {
-      small: "A focused iOS/Android app with a few core screens — often Flutter or React Native.",
-      medium: "Full feature set, auth, offline-friendly flows, and polished UI for both platforms.",
-      large: "Complex multi-role app with push, payments, deep integrations, and store release support.",
+      small: "Few core screens, one main journey. Basic navigation. Store build possible but feature set stays tight.",
+      medium: "Full everyday app: auth, several features, notifications or offline-friendly bits, both platforms.",
+      large: "Complex app: many roles/features, payments, deep device/API work, and store release support.",
+    },
+    examples: {
+      small: "Simple utility app, checklist/habit app, catalog + contact",
+      medium: "Booking/loyalty app with auth, profiles, and several features",
+      large: "Marketplace app, fintech-style flows, multi-role field app",
     },
     weeks: { small: [4, 6], medium: [6, 10], large: [10, 16] },
     ranges: {
@@ -44,9 +59,14 @@ const pricing = {
   api: {
     label: "API / backend",
     note: {
-      small: "A tight set of endpoints, solid auth, and clean data models for one client.",
-      medium: "Broader service layer, integrations, permissions, and production hardening.",
-      large: "Platform-style backend: multiple consumers, complex domains, observability.",
+      small: "Thin backend for one client: auth + a small set of endpoints and clean models.",
+      medium: "Broader API: permissions, validations, a few integrations, docs, and production basics.",
+      large: "Platform backend: multiple consumers, complex domains, jobs/queues, monitoring, scale concerns.",
+    },
+    examples: {
+      small: "Auth + 5–15 endpoints for one web/mobile client",
+      medium: "Full product API with roles, webhooks, and 1–3 integrations",
+      large: "Multi-service backend, queues, observability, many consumers",
     },
     weeks: { small: [2, 4], medium: [4, 7], large: [7, 12] },
     ranges: {
@@ -58,9 +78,14 @@ const pricing = {
   redesign: {
     label: "Redesign / refactor",
     note: {
-      small: "Targeted UI refresh or cleanup of a contained module without rewriting everything.",
-      medium: "Meaningful redesign plus structural refactors across key product areas.",
-      large: "Deep modernization — architecture, UX, and performance across a mature codebase.",
+      small: "Refresh or clean up one screen/module. Same product shape — better UI or clearer code.",
+      medium: "Redesign + refactor across key areas: navigation, main flows, and structure improvements.",
+      large: "Deep modernization of a mature codebase: architecture, UX, performance, and broad regression risk.",
+    },
+    examples: {
+      small: "One flow redesign, component cleanup, performance pass on a page",
+      medium: "IA/UI refresh across main sections + targeted refactors",
+      large: "Legacy modernization, design system + architecture overhaul",
     },
     weeks: { small: [2, 3], medium: [4, 7], large: [8, 12] },
     ranges: {
@@ -72,9 +97,14 @@ const pricing = {
   integration: {
     label: "Integrations",
     note: {
-      small: "One or two third-party services wired cleanly with error handling and docs.",
-      medium: "Several systems, webhooks, sync jobs, and operational monitoring.",
-      large: "Integration hub across many vendors with reliability and scale requirements.",
+      small: "Wire 1–2 services (payments, SMS, email, maps) with errors handled and basic docs.",
+      medium: "Several systems: webhooks, sync jobs, retries, and operational visibility.",
+      large: "Integration hub across many vendors — reliability, mapping, and scale requirements.",
+    },
+    examples: {
+      small: "Paystack or Hubtel, Twilio/SMS, Resend/email, Maps embed",
+      medium: "Payments + SMS + CRM sync with webhooks and retries",
+      large: "Many vendors, mapping layer, monitoring, failure recovery",
     },
     weeks: { small: [1, 3], medium: [3, 6], large: [6, 10] },
     ranges: {
@@ -114,6 +144,7 @@ const noteEl = document.getElementById("estimate-note");
 const metaEl = document.getElementById("estimate-meta");
 const caveatEl = document.getElementById("estimate-caveat");
 const resultEl = document.querySelector(".estimator__result");
+const categoryGuide = document.getElementById("category-guide");
 const codePlane = document.getElementById("code-plane");
 const codeTypes = document.getElementById("code-types");
 const codeSize = document.getElementById("code-size");
@@ -143,6 +174,58 @@ function engagementHint(count, size) {
   if (count > 1 || size === "large") return "Phased build or monthly retainer";
   if (size === "medium") return "Fixed project or weekly sprints";
   return "Often billed as a fixed project";
+}
+
+function weekText(weekMin, weekMax) {
+  return weekMax > 12
+    ? `${weekMin}–${weekMax}+ weeks`
+    : `${weekMin}–${weekMax} weeks`;
+}
+
+function renderCategoryGuide() {
+  if (!categoryGuide) return;
+
+  categoryGuide.innerHTML = typeOrder
+    .map((key) => {
+      const pack = pricing[key];
+      const rows = sizeKeys
+        .map((size) => {
+          const [wLo, wHi] = pack.weeks[size];
+          const [lo, hi] = pack.ranges[size];
+          return `<tr>
+            <th scope="row">${sizeLabels[size]}</th>
+            <td>${pack.examples[size]}</td>
+            <td>${weekText(wLo, wHi)}</td>
+            <td>${formatRange(lo, hi, size === "large")}</td>
+          </tr>`;
+        })
+        .join("");
+
+      return `<article class="category-card" data-category="${key}">
+        <h4>${pack.label}</h4>
+        <div class="category-card__scroll">
+          <table class="category-table">
+            <thead>
+              <tr>
+                <th scope="col">Size</th>
+                <th scope="col">Looks like</th>
+                <th scope="col">Timeline</th>
+                <th scope="col">Range</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      </article>`;
+    })
+    .join("");
+}
+
+function syncCategoryHighlight() {
+  document.querySelectorAll("[data-category]").forEach((card) => {
+    const key = card.getAttribute("data-category");
+    card.classList.toggle("is-active", selectedTypes.has(key));
+  });
 }
 
 function pulse(el, className) {
@@ -330,15 +413,13 @@ function updateEstimate() {
   if (caveatEl) caveatEl.hidden = totals.types.length < 2;
 
   if (totals.types.length === 1) {
-    noteEl.textContent = totals.packs[0].note[selectedSize];
+    const only = totals.packs[0];
+    noteEl.textContent = `${only.note[selectedSize]} Examples: ${only.examples[selectedSize]}.`;
   } else {
     noteEl.textContent = `Stacked starting total for ${totals.types.length} types at ${sizeLabels[selectedSize].toLowerCase()} size. Final scoped quote accounts for shared work.`;
   }
 
-  const weekLabel =
-    totals.weekMax > 12
-      ? `${totals.weekMin}–${totals.weekMax}+ weeks`
-      : `${totals.weekMin}–${totals.weekMax} weeks`;
+  const weekLabel = weekText(totals.weekMin, totals.weekMax);
 
   metaEl.textContent = `Typical timeline: ${weekLabel} · ${engagementHint(
     totals.types.length,
@@ -349,6 +430,7 @@ function updateEstimate() {
   syncCompare();
   syncSticky(shortLabel, totalText);
   syncMatrix();
+  syncCategoryHighlight();
   syncCodePlane(totalText);
   syncSizeSlider();
 }
@@ -544,6 +626,7 @@ function setupStickyEstimate() {
 }
 
 setupTheme();
+renderCategoryGuide();
 updateEstimate();
 observeReveals();
 setupParallax();

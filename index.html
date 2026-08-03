@@ -154,7 +154,7 @@
           </div>
 
           <p class="estimator__breakdown" id="estimate-breakdown" hidden></p>
-          <p class="estimator__note" id="estimate-note">A focused page or short site with clear copy and one primary conversion path.</p>
+          <p class="estimator__note" id="estimate-note">One page or a short site: hero, sections, form/CTA. Clear brief, little custom logic.</p>
           <p class="estimator__meta" id="estimate-meta">Typical timeline: 1–3 weeks · Often billed as a fixed project</p>
           <p class="estimator__caveat" id="estimate-caveat" hidden>
             Combined types show a stacked starting total. When workstreams share UI, auth, or backend, the final scoped quote is usually lower.
@@ -164,24 +164,58 @@
 
       <div class="size-guide">
         <h3 class="subsection__title">What size means</h3>
+        <p class="matrix-note">Size is about scope and complexity — not the platform. A mobile app can be small; a marketing site can be large. Match most bullets in a band.</p>
         <div class="size-guide__list">
           <article class="size-guide__item">
             <h4>Small</h4>
-            <p>Narrow scope, few screens or endpoints, limited integrations. Usually 1–3 weeks.</p>
+            <p class="size-guide__tagline">One clear outcome. Low unknowns.</p>
+            <ul class="size-guide__checks">
+              <li>1 main goal or feature — not a full product</li>
+              <li>~1–8 screens / pages, or a thin API slice</li>
+              <li>0–2 integrations</li>
+              <li>1 user role (or none)</li>
+              <li>Brief is mostly known before build starts</li>
+              <li>Usually <strong>1–6 weeks</strong> (landing/integrations on the short end; mobile/MVP on the long end)</li>
+            </ul>
+            <p class="size-guide__examples"><span>Examples:</span> landing page, simple mobile app (few screens), one CRUD module, Paystack/SMS hookup, UI polish on one flow</p>
           </article>
           <article class="size-guide__item">
             <h4>Medium</h4>
-            <p>Multiple flows, auth or data models, polished UI. Usually 3–6 weeks.</p>
+            <p class="size-guide__tagline">A real product slice people can use day to day.</p>
+            <ul class="size-guide__checks">
+              <li>Several connected flows (signup → core action → result)</li>
+              <li>~8–25 screens, or a fuller API with auth &amp; data models</li>
+              <li>2–5 integrations</li>
+              <li>1–2 user roles</li>
+              <li>Some discovery, but scope can still be written down</li>
+              <li>Usually <strong>1–2.5 months</strong></li>
+            </ul>
+            <p class="size-guide__examples"><span>Examples:</span> SaaS MVP, booking web/mobile app with auth, storefront + light admin, multi-page marketing site</p>
           </article>
           <article class="size-guide__item">
             <h4>Large</h4>
-            <p>Multi-role product surface, complex logic, several systems. Usually 6–12+ weeks.</p>
+            <p class="size-guide__tagline">Multi-part system. Higher complexity.</p>
+            <ul class="size-guide__checks">
+              <li>Many features or domains shipping together</li>
+              <li>25+ screens, or platform-level backend</li>
+              <li>Several systems talking to each other</li>
+              <li>3+ roles (e.g. user, admin, vendor)</li>
+              <li>Architecture decisions, phased delivery, more unknowns</li>
+              <li>Usually <strong>2–4+ months</strong></li>
+            </ul>
+            <p class="size-guide__examples"><span>Examples:</span> marketplace, ops platform, mature-app redesign, mobile + API + admin as one program</p>
           </article>
         </div>
       </div>
 
+      <div class="category-guide">
+        <h3 class="subsection__title">Type × size examples</h3>
+        <p class="matrix-note">Same size rules, applied per project type — so “small mobile” and “small landing” mean different shapes of work.</p>
+        <div class="category-guide__list" id="category-guide"></div>
+      </div>
+
       <div class="matrix-wrap">
-        <h3 class="subsection__title">Type × size ranges</h3>
+        <h3 class="subsection__title">Type × size price ranges</h3>
         <p class="matrix-note">All figures in Ghana cedis (GH¢). Ranges assume a clear brief. Ambiguity, rush timelines,
           or heavy design exploration sit above the band. Multi-type selections are a starting stack — shared work is
           priced once in the final quote.</p>
@@ -256,7 +290,7 @@
           </div>
           <ul class="rate-row__points">
             <li>2-hour minimum</li>
-            <li>Best for unclear or evolving scope</li>
+            <li>Best for unclear scope, audits, or advice</li>
             <li>Written notes after each session</li>
           </ul>
         </article>
@@ -272,7 +306,7 @@
           </div>
           <ul class="rate-row__points">
             <li>~32 hours of focused delivery</li>
-            <li>Good for medium projects in phases</li>
+            <li>Best for medium projects delivered in phases</li>
             <li>Demo and handoff notes at end</li>
           </ul>
         </article>
@@ -289,7 +323,7 @@
           </div>
           <ul class="rate-row__points">
             <li>~80 hours reserved each month</li>
-            <li>Ideal for large or evolving products</li>
+            <li>Best for large or evolving products</li>
             <li>Priority scheduling</li>
           </ul>
         </article>
@@ -333,24 +367,28 @@
 
       <ul class="service-list">
         <li class="reveal-child" style="--i: 0">
-          <span class="service-list__name">Web applications</span>
-          <span class="service-list__desc">React / Next.js, TypeScript, thoughtful UI engineering</span>
+          <span class="service-list__name">Landing / marketing</span>
+          <span class="service-list__desc">Campaign pages and marketing sites — from one landing to a full site system</span>
         </li>
         <li class="reveal-child" style="--i: 1">
-          <span class="service-list__name">Mobile apps</span>
-          <span class="service-list__desc">Flutter / React Native, iOS &amp; Android, store-ready builds</span>
+          <span class="service-list__name">MVP / web apps</span>
+          <span class="service-list__desc">React / Next.js products: prototypes, customer MVPs, multi-role web apps</span>
         </li>
         <li class="reveal-child" style="--i: 2">
-          <span class="service-list__name">APIs &amp; backends</span>
-          <span class="service-list__desc">REST/GraphQL, auth, data models, integrations</span>
+          <span class="service-list__name">Mobile apps</span>
+          <span class="service-list__desc">Flutter / React Native — small utilities through complex store-ready apps</span>
         </li>
         <li class="reveal-child" style="--i: 3">
-          <span class="service-list__name">Product foundations</span>
-          <span class="service-list__desc">Architecture, MVP scoping, technical roadmaps</span>
+          <span class="service-list__name">APIs &amp; backends</span>
+          <span class="service-list__desc">Auth, data models, REST/GraphQL, and production-ready services</span>
         </li>
         <li class="reveal-child" style="--i: 4">
-          <span class="service-list__name">Code health</span>
-          <span class="service-list__desc">Reviews, refactors, performance, and testing strategy</span>
+          <span class="service-list__name">Redesign / refactor</span>
+          <span class="service-list__desc">UI refresh, code cleanup, and modernization of existing products</span>
+        </li>
+        <li class="reveal-child" style="--i: 5">
+          <span class="service-list__name">Integrations</span>
+          <span class="service-list__desc">Payments, SMS, email, CRM, maps, and multi-vendor sync</span>
         </li>
       </ul>
     </section>
