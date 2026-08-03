@@ -6,11 +6,6 @@ const pricing = {
       medium: "Multi-page marketing site or template system — blog/CMS, light animation, a few form flows.",
       large: "Full site system: many templates, content tooling, richer motion, campaigns, and ongoing structure.",
     },
-    examples: {
-      small: "Single landing page, event page, waitlist site",
-      medium: "Company site (5–12 pages), blog + forms, campaign microsite set",
-      large: "Brand site system, many templates, localization, content ops",
-    },
     weeks: { small: [1, 3], medium: [2, 4], large: [4, 8] },
     ranges: {
       small: [6000, 12000],
@@ -21,14 +16,9 @@ const pricing = {
   mvp: {
     label: "MVP / web app",
     note: {
-      small: "One core loop only (e.g. sign up → do the main thing). Few screens. Auth optional. Built to validate, not scale forever.",
+      small: "One core loop only. Few screens. Auth optional. Built to validate, not scale forever.",
       medium: "Real usable product: accounts, several flows, solid data model, polished UI for early customers.",
-      large: "Multi-role product with complex rules, admin tools, and room to grow after launch — usually phased.",
-    },
-    examples: {
-      small: "Idea prototype, single-feature web tool, internal CRUD app",
-      medium: "Customer MVP with auth, dashboard, core workflows",
-      large: "Multi-sided product, admin + user portals, complex business rules",
+      large: "Multi-role product with complex rules, admin tools, and room to grow — usually phased.",
     },
     weeks: { small: [3, 5], medium: [5, 8], large: [8, 12] },
     ranges: {
@@ -40,14 +30,9 @@ const pricing = {
   mobile: {
     label: "Mobile app",
     note: {
-      small: "Few core screens, one main journey. Basic navigation. Store build possible but feature set stays tight.",
-      medium: "Full everyday app: auth, several features, notifications or offline-friendly bits, both platforms.",
-      large: "Complex app: many roles/features, payments, deep device/API work, and store release support.",
-    },
-    examples: {
-      small: "Simple utility app, checklist/habit app, catalog + contact",
-      medium: "Booking/loyalty app with auth, profiles, and several features",
-      large: "Marketplace app, fintech-style flows, multi-role field app",
+      small: "Few core screens, one main journey. Feature set stays tight.",
+      medium: "Full everyday app: auth, several features, notifications, both platforms.",
+      large: "Complex app: many roles/features, payments, deep device/API work, store release support.",
     },
     weeks: { small: [4, 6], medium: [6, 10], large: [10, 16] },
     ranges: {
@@ -60,13 +45,8 @@ const pricing = {
     label: "API / backend",
     note: {
       small: "Thin backend for one client: auth + a small set of endpoints and clean models.",
-      medium: "Broader API: permissions, validations, a few integrations, docs, and production basics.",
-      large: "Platform backend: multiple consumers, complex domains, jobs/queues, monitoring, scale concerns.",
-    },
-    examples: {
-      small: "Auth + 5–15 endpoints for one web/mobile client",
-      medium: "Full product API with roles, webhooks, and 1–3 integrations",
-      large: "Multi-service backend, queues, observability, many consumers",
+      medium: "Broader API: permissions, validations, a few integrations, docs, production basics.",
+      large: "Platform backend: multiple consumers, complex domains, jobs/queues, monitoring.",
     },
     weeks: { small: [2, 4], medium: [4, 7], large: [7, 12] },
     ranges: {
@@ -79,13 +59,8 @@ const pricing = {
     label: "Redesign / refactor",
     note: {
       small: "Refresh or clean up one screen/module. Same product shape — better UI or clearer code.",
-      medium: "Redesign + refactor across key areas: navigation, main flows, and structure improvements.",
-      large: "Deep modernization of a mature codebase: architecture, UX, performance, and broad regression risk.",
-    },
-    examples: {
-      small: "One flow redesign, component cleanup, performance pass on a page",
-      medium: "IA/UI refresh across main sections + targeted refactors",
-      large: "Legacy modernization, design system + architecture overhaul",
+      medium: "Redesign + refactor across key areas: navigation, main flows, structure improvements.",
+      large: "Deep modernization of a mature codebase: architecture, UX, performance.",
     },
     weeks: { small: [2, 3], medium: [4, 7], large: [8, 12] },
     ranges: {
@@ -99,12 +74,7 @@ const pricing = {
     note: {
       small: "Wire 1–2 services (payments, SMS, email, maps) with errors handled and basic docs.",
       medium: "Several systems: webhooks, sync jobs, retries, and operational visibility.",
-      large: "Integration hub across many vendors — reliability, mapping, and scale requirements.",
-    },
-    examples: {
-      small: "Paystack or Hubtel, Twilio/SMS, Resend/email, Maps embed",
-      medium: "Payments + SMS + CRM sync with webhooks and retries",
-      large: "Many vendors, mapping layer, monitoring, failure recovery",
+      large: "Integration hub across many vendors — reliability, mapping, and scale.",
     },
     weeks: { small: [1, 3], medium: [3, 6], large: [6, 10] },
     ranges: {
@@ -128,7 +98,6 @@ const MAX_TIMELINE_WEEKS = 16;
 
 let selectedTypes = new Set(["landing"]);
 let selectedSize = "small";
-let compareMode = false;
 let currentMin = 6000;
 let currentMax = 12000;
 let animFrame = null;
@@ -144,15 +113,8 @@ const noteEl = document.getElementById("estimate-note");
 const metaEl = document.getElementById("estimate-meta");
 const caveatEl = document.getElementById("estimate-caveat");
 const resultEl = document.querySelector(".estimator__result");
-const categoryGuide = document.getElementById("category-guide");
-const codePlane = document.getElementById("code-plane");
-const codeTypes = document.getElementById("code-types");
-const codeSize = document.getElementById("code-size");
-const codeTotal = document.getElementById("code-total");
 const progressBar = document.querySelector(".scroll-progress__bar");
 const sizeRange = document.getElementById("size-range");
-const compareToggle = document.getElementById("compare-toggle");
-const comparePanel = document.getElementById("compare-panel");
 const timelineFill = document.getElementById("timeline-fill");
 const timelineLabel = document.getElementById("timeline-label");
 const stickyEstimate = document.getElementById("sticky-estimate");
@@ -180,52 +142,6 @@ function weekText(weekMin, weekMax) {
   return weekMax > 12
     ? `${weekMin}–${weekMax}+ weeks`
     : `${weekMin}–${weekMax} weeks`;
-}
-
-function renderCategoryGuide() {
-  if (!categoryGuide) return;
-
-  categoryGuide.innerHTML = typeOrder
-    .map((key) => {
-      const pack = pricing[key];
-      const rows = sizeKeys
-        .map((size) => {
-          const [wLo, wHi] = pack.weeks[size];
-          const [lo, hi] = pack.ranges[size];
-          return `<tr>
-            <th scope="row">${sizeLabels[size]}</th>
-            <td>${pack.examples[size]}</td>
-            <td>${weekText(wLo, wHi)}</td>
-            <td>${formatRange(lo, hi, size === "large")}</td>
-          </tr>`;
-        })
-        .join("");
-
-      return `<article class="category-card" data-category="${key}">
-        <h4>${pack.label}</h4>
-        <div class="category-card__scroll">
-          <table class="category-table">
-            <thead>
-              <tr>
-                <th scope="col">Size</th>
-                <th scope="col">Looks like</th>
-                <th scope="col">Timeline</th>
-                <th scope="col">Range</th>
-              </tr>
-            </thead>
-            <tbody>${rows}</tbody>
-          </table>
-        </div>
-      </article>`;
-    })
-    .join("");
-}
-
-function syncCategoryHighlight() {
-  document.querySelectorAll("[data-category]").forEach((card) => {
-    const key = card.getAttribute("data-category");
-    card.classList.toggle("is-active", selectedTypes.has(key));
-  });
 }
 
 function pulse(el, className) {
@@ -258,10 +174,8 @@ function animateMoney(fromMin, fromMax, toMin, toMax, openEnded) {
   function tick(now) {
     const t = Math.min(1, (now - start) / duration);
     const e = easeOutCubic(t);
-    const min = fromMin + (toMin - fromMin) * e;
-    const max = fromMax + (toMax - fromMax) * e;
-    minEl.textContent = formatMoney(min);
-    maxEl.textContent = formatMoney(max);
+    minEl.textContent = formatMoney(fromMin + (toMin - fromMin) * e);
+    maxEl.textContent = formatMoney(fromMax + (toMax - fromMax) * e);
     if (plusEl) plusEl.hidden = !openEnded;
 
     if (t < 1) {
@@ -308,6 +222,28 @@ function calcTotals(size) {
   };
 }
 
+function setTypeActive(key, active) {
+  document.querySelectorAll(`[data-type="${key}"]`).forEach((button) => {
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+}
+
+function toggleType(key) {
+  if (!key || !pricing[key]) return;
+
+  if (selectedTypes.has(key)) {
+    if (selectedTypes.size === 1) return;
+    selectedTypes.delete(key);
+    setTypeActive(key, false);
+  } else {
+    selectedTypes.add(key);
+    setTypeActive(key, true);
+  }
+
+  updateEstimate();
+}
+
 function syncMatrix() {
   document.querySelectorAll("[data-matrix]").forEach((row) => {
     const key = row.getAttribute("data-matrix");
@@ -319,15 +255,6 @@ function syncMatrix() {
       );
     });
   });
-}
-
-function syncCodePlane(totalText) {
-  if (!codeTypes || !codeSize || !codeTotal) return;
-  const types = typeOrder.filter((key) => selectedTypes.has(key));
-  codeTypes.textContent = types.map((key) => `"${key}"`).join(", ");
-  codeSize.textContent = `"${selectedSize}"`;
-  codeTotal.textContent = `"${totalText}"`;
-  pulse(codePlane, "is-live");
 }
 
 function syncSizeSlider() {
@@ -345,17 +272,12 @@ function syncSizeSlider() {
 
 function syncTimeline(weekMin, weekMax) {
   if (!timelineFill || !timelineLabel) return;
-  const weekLabel =
-    weekMax > 12 ? `${weekMin}–${weekMax}+ weeks` : `${weekMin}–${weekMax} weeks`;
-  timelineLabel.textContent = weekLabel;
+  timelineLabel.textContent = weekText(weekMin, weekMax);
   const pct = Math.min(100, Math.max(8, (weekMax / MAX_TIMELINE_WEEKS) * 100));
   timelineFill.style.width = `${pct}%`;
 }
 
 function syncCompare() {
-  if (!comparePanel) return;
-  comparePanel.hidden = !compareMode;
-
   sizeKeys.forEach((size) => {
     const totals = calcTotals(size);
     const priceEl = document.getElementById(`compare-${size}`);
@@ -365,10 +287,7 @@ function syncCompare() {
       priceEl.textContent = formatRange(totals.min, totals.max, totals.openEnded);
     }
     if (weeksEl) {
-      weeksEl.textContent =
-        totals.weekMax > 12
-          ? `${totals.weekMin}–${totals.weekMax}+ weeks`
-          : `${totals.weekMin}–${totals.weekMax} weeks`;
+      weeksEl.textContent = weekText(totals.weekMin, totals.weekMax);
     }
     if (card) {
       card.classList.toggle("is-current", size === selectedSize);
@@ -413,45 +332,26 @@ function updateEstimate() {
   if (caveatEl) caveatEl.hidden = totals.types.length < 2;
 
   if (totals.types.length === 1) {
-    const only = totals.packs[0];
-    noteEl.textContent = `${only.note[selectedSize]} Examples: ${only.examples[selectedSize]}.`;
+    noteEl.textContent = totals.packs[0].note[selectedSize];
   } else {
-    noteEl.textContent = `Stacked starting total for ${totals.types.length} types at ${sizeLabels[selectedSize].toLowerCase()} size. Final scoped quote accounts for shared work.`;
+    noteEl.textContent = `Stacked starting total for ${totals.types.length} types at ${sizeLabels[selectedSize].toLowerCase()} size.`;
   }
 
-  const weekLabel = weekText(totals.weekMin, totals.weekMax);
-
-  metaEl.textContent = `Typical timeline: ${weekLabel} · ${engagementHint(
-    totals.types.length,
-    selectedSize
-  )}`;
+  metaEl.textContent = `Typical timeline: ${weekText(
+    totals.weekMin,
+    totals.weekMax
+  )} · ${engagementHint(totals.types.length, selectedSize)}`;
 
   syncTimeline(totals.weekMin, totals.weekMax);
   syncCompare();
   syncSticky(shortLabel, totalText);
   syncMatrix();
-  syncCategoryHighlight();
-  syncCodePlane(totalText);
   syncSizeSlider();
 }
 
 document.querySelectorAll("[data-type]").forEach((button) => {
   button.addEventListener("click", () => {
-    const value = button.getAttribute("data-type");
-    const isActive = selectedTypes.has(value);
-
-    if (isActive) {
-      if (selectedTypes.size === 1) return;
-      selectedTypes.delete(value);
-      button.classList.remove("is-active");
-      button.setAttribute("aria-pressed", "false");
-    } else {
-      selectedTypes.add(value);
-      button.classList.add("is-active");
-      button.setAttribute("aria-pressed", "true");
-    }
-
-    updateEstimate();
+    toggleType(button.getAttribute("data-type"));
   });
 });
 
@@ -469,19 +369,31 @@ document.querySelectorAll("[data-size-label]").forEach((label) => {
   });
 });
 
-if (compareToggle) {
-  compareToggle.addEventListener("change", () => {
-    compareMode = compareToggle.checked;
-    updateEstimate();
-  });
-}
-
 document.querySelectorAll("[data-compare]").forEach((card) => {
   card.addEventListener("click", () => {
     selectedSize = card.getAttribute("data-compare") || "small";
     updateEstimate();
   });
 });
+
+function syncThemeColor() {
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (!meta) return;
+  const dark = document.documentElement.getAttribute("data-theme") === "dark";
+  meta.setAttribute("content", dark ? "#0f161c" : "#e7eeea");
+}
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  syncThemeColor();
+  if (!themeToggle) return;
+  const isDark = theme === "dark";
+  themeToggle.setAttribute(
+    "aria-label",
+    isDark ? "Switch to light theme" : "Switch to dark theme"
+  );
+  themeToggle.classList.toggle("is-dark", isDark);
+}
 
 function setupTheme() {
   if (!themeToggle) return;
@@ -498,20 +410,8 @@ function setupTheme() {
   });
 }
 
-function applyTheme(theme) {
-  document.documentElement.setAttribute("data-theme", theme);
-  if (!themeToggle) return;
-  const isDark = theme === "dark";
-  themeToggle.setAttribute(
-    "aria-label",
-    isDark ? "Switch to light theme" : "Switch to dark theme"
-  );
-  themeToggle.classList.toggle("is-dark", isDark);
-}
-
 function observeReveals() {
   const targets = [
-    ...document.querySelectorAll(".rate-row"),
     ...document.querySelectorAll(".reveal"),
     ...document.querySelectorAll(".reveal-child"),
   ];
@@ -530,7 +430,7 @@ function observeReveals() {
         }
       });
     },
-    { threshold: 0.15, rootMargin: "0px 0px -6% 0px" }
+    { threshold: 0.12, rootMargin: "0px 0px -4% 0px" }
   );
 
   targets.forEach((el) => observer.observe(el));
@@ -540,16 +440,11 @@ function setupParallax() {
   if (prefersReducedMotion) return;
 
   const orbs = [...document.querySelectorAll("[data-parallax]")];
-  const plane = codePlane;
   let pointerX = 0;
   let pointerY = 0;
   let currentX = 0;
   let currentY = 0;
   let start = performance.now();
-
-  orbs.forEach((orb) => {
-    orb.style.animation = "none";
-  });
 
   window.addEventListener(
     "pointermove",
@@ -567,18 +462,10 @@ function setupParallax() {
 
     orbs.forEach((orb, index) => {
       const strength = Number(orb.getAttribute("data-parallax")) || 0.03;
-      const floatX = Math.sin(t * 0.35 + index) * 1.2;
-      const floatY = Math.cos(t * 0.28 + index * 1.4) * 1.6;
-      const x = currentX * strength * 100 + floatX;
-      const y = currentY * strength * 100 + floatY;
+      const x = currentX * strength * 100 + Math.sin(t * 0.35 + index) * 1.2;
+      const y = currentY * strength * 100 + Math.cos(t * 0.28 + index * 1.4) * 1.6;
       orb.style.transform = `translate3d(${x}vw, ${y}vh, 0)`;
     });
-
-    if (plane) {
-      const tiltX = currentY * -6;
-      const tiltY = currentX * 8;
-      plane.style.transform = `perspective(900px) rotateX(${tiltX}deg) rotateY(${tiltY}deg)`;
-    }
 
     requestAnimationFrame(render);
   }
@@ -612,7 +499,6 @@ function setupStickyEstimate() {
 
   observer.observe(estimator);
 
-  // Hide near contact so it doesn't cover the CTA
   const contact = document.getElementById("contact");
   if (contact) {
     const contactObserver = new IntersectionObserver(
@@ -626,7 +512,6 @@ function setupStickyEstimate() {
 }
 
 setupTheme();
-renderCategoryGuide();
 updateEstimate();
 observeReveals();
 setupParallax();
