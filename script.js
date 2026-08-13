@@ -353,8 +353,7 @@ function updateEstimate() {
 document.querySelectorAll("[data-type]").forEach((button) => {
   button.addEventListener("click", () => {
     const key = button.getAttribute("data-type");
-    if (button.classList.contains("work-card") && !button.hasAttribute("aria-hidden")) {
-      // Work cards focus one type, then jump to the estimator
+    if (button.classList.contains("type-card")) {
       [...selectedTypes].forEach((existing) => {
         selectedTypes.delete(existing);
         setTypeActive(existing, false);
@@ -394,7 +393,7 @@ function syncThemeColor() {
   const meta = document.querySelector('meta[name="theme-color"]');
   if (!meta) return;
   const dark = document.documentElement.getAttribute("data-theme") === "dark";
-  meta.setAttribute("content", dark ? "#0e1c47" : "#ffffff");
+  meta.setAttribute("content", dark ? "#151311" : "#f3efe6");
 }
 
 function applyTheme(theme) {
@@ -434,6 +433,75 @@ function setupHeader() {
 
   window.addEventListener("scroll", update, { passive: true });
   update();
+}
+
+function setupScrollProgress() {
+  const bar = document.querySelector(".scroll-progress__bar");
+  if (!bar) return;
+
+  const update = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = `${max > 0 ? (window.scrollY / max) * 100 : 0}%`;
+  };
+
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+}
+
+function setupFloat() {
+  if (prefersReducedMotion) return;
+
+  const orbs = [...document.querySelectorAll("[data-float]")];
+  if (!orbs.length) return;
+
+  let pointerX = 0;
+  let pointerY = 0;
+  let currentX = 0;
+  let currentY = 0;
+  const start = performance.now();
+
+  window.addEventListener(
+    "pointermove",
+    (event) => {
+      pointerX = event.clientX / window.innerWidth - 0.5;
+      pointerY = event.clientY / window.innerHeight - 0.5;
+    },
+    { passive: true }
+  );
+
+  function render(now) {
+    currentX += (pointerX - currentX) * 0.06;
+    currentY += (pointerY - currentY) * 0.06;
+    const t = (now - start) / 1000;
+
+    orbs.forEach((orb, index) => {
+      const strength = Number(orb.getAttribute("data-float")) || 0.03;
+      const x = currentX * strength * 100 + Math.sin(t * 0.4 + index) * 1.4;
+      const y = currentY * strength * 100 + Math.cos(t * 0.32 + index) * 1.8;
+      orb.style.transform = `translate3d(${x}vw, ${y}vh, 0)`;
+    });
+
+    requestAnimationFrame(render);
+  }
+
+  requestAnimationFrame(render);
+}
+
+function setupCardTilt() {
+  if (prefersReducedMotion) return;
+
+  document.querySelectorAll(".type-card").forEach((card) => {
+    card.addEventListener("pointermove", (event) => {
+      const rect = card.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `translateY(-4px) rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg)`;
+    });
+
+    card.addEventListener("pointerleave", () => {
+      card.style.transform = "";
+    });
+  });
 }
 
 function observeReveals() {
@@ -487,26 +555,11 @@ function setupStickyEstimate() {
   }
 }
 
-function setupIntro() {
-  const intro = document.getElementById("intro");
-  const ready = () => document.body.classList.add("is-ready");
-
-  if (!intro || prefersReducedMotion) {
-    ready();
-    if (intro) intro.classList.add("is-done");
-    return;
-  }
-
-  ready();
-  window.setTimeout(() => {
-    intro.classList.add("is-done");
-    intro.remove();
-  }, 1100);
-}
-
 setupTheme();
 setupHeader();
-setupIntro();
+setupScrollProgress();
+setupFloat();
+setupCardTilt();
 updateEstimate();
 observeReveals();
 setupStickyEstimate();

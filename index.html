@@ -5,61 +5,130 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Developer rate card for Vanessa Adjei — web and mobile project pricing in Ghana cedis." />
-  <meta name="theme-color" content="#f6f1e8" />
+  <meta name="theme-color" content="#f3efe6" />
   <title>Vanessa Adjei — Developer Rate Card</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 
 <body>
-  <a class="skip-link" href="#rates">Skip to pricing</a>
+  <a class="skip-link" href="#rates">Skip to rates</a>
 
   <div class="atmosphere" aria-hidden="true">
     <div class="atmosphere__wash"></div>
-    <div class="atmosphere__bloom atmosphere__bloom--a"></div>
-    <div class="atmosphere__bloom atmosphere__bloom--b"></div>
+    <div class="atmosphere__glow atmosphere__glow--a" data-float="0.04"></div>
+    <div class="atmosphere__glow atmosphere__glow--b" data-float="-0.03"></div>
   </div>
 
-  <header class="topbar" id="site-header">
-    <a class="topbar__brand" href="#top">Vanessa Adjei</a>
-    <nav class="topbar__nav" aria-label="Primary">
-      <a href="#rates">Rates</a>
-      <a href="#engagement">Engage</a>
-      <a href="#process">Process</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <div class="topbar__end">
-      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme" title="Toggle theme">
-        <span class="theme-toggle__icon" aria-hidden="true"></span>
-      </button>
-      <a class="btn btn--ghost" href="mailto:vanessaa.aadjei@gmail.com?subject=Project%20inquiry">Email</a>
+  <div class="scroll-progress" aria-hidden="true"><span class="scroll-progress__bar"></span></div>
+
+  <header class="site-header" id="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="#top">Vanessa Adjei</a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#services">Work types</a>
+        <a href="#rates">Rates</a>
+        <a href="#engagement">Retainers</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme" title="Toggle theme">
+          <span class="theme-toggle__icon" aria-hidden="true"></span>
+        </button>
+        <a class="btn btn--solid" href="mailto:vanessaa.aadjei@gmail.com?subject=Project%20inquiry">Email Vanessa</a>
+      </div>
     </div>
   </header>
 
   <main id="top">
     <section class="hero">
-      <p class="hero__meta">Developer rate card · 2026</p>
-      <h1 class="hero__brand">Vanessa<br />Adjei</h1>
-      <p class="hero__line">
-        Web and mobile products priced in Ghana cedis — clear ranges before we agree a scope.
+      <p class="hero__meta hero-in">Rate card · 2026 · GH¢</p>
+      <h1 class="hero__brand hero-in">Vanessa Adjei</h1>
+      <p class="hero__line hero-in">
+        I build web and mobile products for founders and teams who want a clear price before the first sprint.
       </p>
-      <div class="hero__actions">
-        <a class="btn btn--primary" href="#rates">See rates</a>
-        <a class="btn btn--text" href="#contact">Get in touch</a>
+      <div class="hero__actions hero-in">
+        <a class="btn btn--solid btn--pulse" href="#rates">Check a range</a>
+        <a class="btn btn--ghost" href="#contact">Say hello</a>
+      </div>
+      <ul class="hero__tags hero-in">
+        <li>Based in Ghana</li>
+        <li>Remote-friendly</li>
+        <li>30% to start</li>
+      </ul>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>Landing from GH¢6,000</span>
+        <span>MVP from GH¢15,000</span>
+        <span>Mobile from GH¢18,000</span>
+        <span>API from GH¢12,000</span>
+        <span>Hourly GH¢400</span>
+        <span>Weekly GH¢12,000</span>
+        <span>Monthly GH¢28,000</span>
+        <span>Landing from GH¢6,000</span>
+        <span>MVP from GH¢15,000</span>
+        <span>Mobile from GH¢18,000</span>
+        <span>API from GH¢12,000</span>
+        <span>Hourly GH¢400</span>
+        <span>Weekly GH¢12,000</span>
+        <span>Monthly GH¢28,000</span>
+      </div>
+    </div>
+
+    <section class="section reveal" id="services">
+      <div class="section__intro reveal-child">
+        <p class="eyebrow">01 — Work types</p>
+        <h2 class="section__title">Pick the shape of the build.</h2>
+        <p class="section__lede">These are starting floors. Tap one to drop it into the estimator below.</p>
+      </div>
+
+      <div class="type-grid reveal-child">
+        <button type="button" class="type-card is-active" data-type="landing" aria-pressed="true" style="--i:0">
+          <span class="type-card__code">01</span>
+          <h3>Landing / marketing</h3>
+          <p>from <strong>GH¢6,000</strong></p>
+        </button>
+        <button type="button" class="type-card" data-type="mvp" aria-pressed="false" style="--i:1">
+          <span class="type-card__code">02</span>
+          <h3>MVP / web app</h3>
+          <p>from <strong>GH¢15,000</strong></p>
+        </button>
+        <button type="button" class="type-card" data-type="mobile" aria-pressed="false" style="--i:2">
+          <span class="type-card__code">03</span>
+          <h3>Mobile app</h3>
+          <p>from <strong>GH¢18,000</strong></p>
+        </button>
+        <button type="button" class="type-card" data-type="api" aria-pressed="false" style="--i:3">
+          <span class="type-card__code">04</span>
+          <h3>API / backend</h3>
+          <p>from <strong>GH¢12,000</strong></p>
+        </button>
+        <button type="button" class="type-card" data-type="redesign" aria-pressed="false" style="--i:4">
+          <span class="type-card__code">05</span>
+          <h3>Redesign / refactor</h3>
+          <p>from <strong>GH¢10,000</strong></p>
+        </button>
+        <button type="button" class="type-card" data-type="integration" aria-pressed="false" style="--i:5">
+          <span class="type-card__code">06</span>
+          <h3>Integrations</h3>
+          <p>from <strong>GH¢8,000</strong></p>
+        </button>
       </div>
     </section>
 
     <section class="section rates reveal" id="rates">
-      <div class="section__head reveal-child">
-        <div>
-          <p class="eyebrow">Pricing</p>
-          <h2 class="section__title">Estimate a starting range.</h2>
-        </div>
-        <p class="section__lede">Pick every type that applies, then choose a size. Final quotes lock to a written scope.</p>
+      <div class="section__intro reveal-child">
+        <p class="eyebrow">02 — Estimator</p>
+        <h2 class="section__title">Get a starting range in seconds.</h2>
+        <p class="section__lede">Select every type that applies, then choose a size. I’ll tighten this into a written quote after we talk scope.</p>
       </div>
 
       <div class="estimator reveal-child" id="estimator">
@@ -136,84 +205,95 @@
           </p>
         </div>
       </div>
+    </section>
 
-      <div class="size-simple reveal-child">
-        <article>
+    <section class="section reveal" id="sizes">
+      <div class="section__intro reveal-child">
+        <p class="eyebrow">03 — Sizing</p>
+        <h2 class="section__title">How I talk about size.</h2>
+        <p class="section__lede">Not marketing labels — practical buckets I use when scoping.</p>
+      </div>
+
+      <div class="size-simple">
+        <article class="reveal-child">
           <h3>Small <span>1–6 weeks</span></h3>
           <p>One clear outcome. ~1–8 screens or a thin API slice. 0–2 integrations. Brief mostly known.</p>
         </article>
-        <article>
+        <article class="reveal-child">
           <h3>Medium <span>1–2.5 months</span></h3>
           <p>A usable product slice. Connected flows, ~8–25 screens, 2–5 integrations, 1–2 roles.</p>
         </article>
-        <article>
+        <article class="reveal-child">
           <h3>Large <span>2–4+ months</span></h3>
           <p>Multi-part system. 25+ screens or platform backend, 3+ roles, phased delivery.</p>
         </article>
       </div>
 
       <details class="ref-block reveal-child" id="matrix">
-        <summary>Full price matrix</summary>
-        <div class="matrix-scroll" tabindex="0">
-          <table class="matrix">
-            <thead>
-              <tr>
-                <th scope="col">Type</th>
-                <th scope="col">Small</th>
-                <th scope="col">Medium</th>
-                <th scope="col">Large</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr data-matrix="landing">
-                <th scope="row">Landing / marketing</th>
-                <td data-size-col="small">GH¢6,000 – GH¢12,000</td>
-                <td data-size-col="medium">GH¢12,000 – GH¢22,000</td>
-                <td data-size-col="large">GH¢22,000 – GH¢40,000</td>
-              </tr>
-              <tr data-matrix="mvp">
-                <th scope="row">MVP / web app</th>
-                <td data-size-col="small">GH¢15,000 – GH¢28,000</td>
-                <td data-size-col="medium">GH¢28,000 – GH¢55,000</td>
-                <td data-size-col="large">GH¢55,000 – GH¢120,000+</td>
-              </tr>
-              <tr data-matrix="mobile">
-                <th scope="row">Mobile app</th>
-                <td data-size-col="small">GH¢18,000 – GH¢35,000</td>
-                <td data-size-col="medium">GH¢35,000 – GH¢70,000</td>
-                <td data-size-col="large">GH¢70,000 – GH¢150,000+</td>
-              </tr>
-              <tr data-matrix="api">
-                <th scope="row">API / backend</th>
-                <td data-size-col="small">GH¢12,000 – GH¢22,000</td>
-                <td data-size-col="medium">GH¢22,000 – GH¢45,000</td>
-                <td data-size-col="large">GH¢45,000 – GH¢90,000+</td>
-              </tr>
-              <tr data-matrix="redesign">
-                <th scope="row">Redesign / refactor</th>
-                <td data-size-col="small">GH¢10,000 – GH¢18,000</td>
-                <td data-size-col="medium">GH¢18,000 – GH¢40,000</td>
-                <td data-size-col="large">GH¢40,000 – GH¢80,000+</td>
-              </tr>
-              <tr data-matrix="integration">
-                <th scope="row">Integrations</th>
-                <td data-size-col="small">GH¢8,000 – GH¢15,000</td>
-                <td data-size-col="medium">GH¢15,000 – GH¢32,000</td>
-                <td data-size-col="large">GH¢32,000 – GH¢65,000+</td>
-              </tr>
-            </tbody>
-          </table>
+        <summary>
+          <span>Full price matrix</span>
+          <span class="ref-block__hint">All types × sizes</span>
+        </summary>
+        <div class="ref-block__body">
+          <div class="matrix-scroll" tabindex="0">
+            <table class="matrix">
+              <thead>
+                <tr>
+                  <th scope="col">Type</th>
+                  <th scope="col">Small</th>
+                  <th scope="col">Medium</th>
+                  <th scope="col">Large</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-matrix="landing">
+                  <th scope="row">Landing / marketing</th>
+                  <td data-size-col="small">GH¢6,000 – GH¢12,000</td>
+                  <td data-size-col="medium">GH¢12,000 – GH¢22,000</td>
+                  <td data-size-col="large">GH¢22,000 – GH¢40,000</td>
+                </tr>
+                <tr data-matrix="mvp">
+                  <th scope="row">MVP / web app</th>
+                  <td data-size-col="small">GH¢15,000 – GH¢28,000</td>
+                  <td data-size-col="medium">GH¢28,000 – GH¢55,000</td>
+                  <td data-size-col="large">GH¢55,000 – GH¢120,000+</td>
+                </tr>
+                <tr data-matrix="mobile">
+                  <th scope="row">Mobile app</th>
+                  <td data-size-col="small">GH¢18,000 – GH¢35,000</td>
+                  <td data-size-col="medium">GH¢35,000 – GH¢70,000</td>
+                  <td data-size-col="large">GH¢70,000 – GH¢150,000+</td>
+                </tr>
+                <tr data-matrix="api">
+                  <th scope="row">API / backend</th>
+                  <td data-size-col="small">GH¢12,000 – GH¢22,000</td>
+                  <td data-size-col="medium">GH¢22,000 – GH¢45,000</td>
+                  <td data-size-col="large">GH¢45,000 – GH¢90,000+</td>
+                </tr>
+                <tr data-matrix="redesign">
+                  <th scope="row">Redesign / refactor</th>
+                  <td data-size-col="small">GH¢10,000 – GH¢18,000</td>
+                  <td data-size-col="medium">GH¢18,000 – GH¢40,000</td>
+                  <td data-size-col="large">GH¢40,000 – GH¢80,000+</td>
+                </tr>
+                <tr data-matrix="integration">
+                  <th scope="row">Integrations</th>
+                  <td data-size-col="small">GH¢8,000 – GH¢15,000</td>
+                  <td data-size-col="medium">GH¢15,000 – GH¢32,000</td>
+                  <td data-size-col="large">GH¢32,000 – GH¢65,000+</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </details>
     </section>
 
-    <section class="section engagement reveal" id="engagement">
-      <div class="section__head reveal-child">
-        <div>
-          <p class="eyebrow">Engagement</p>
-          <h2 class="section__title">Other ways to work.</h2>
-        </div>
-        <p class="section__lede">When a fixed project isn’t the right shape.</p>
+    <section class="section reveal" id="engagement">
+      <div class="section__intro reveal-child">
+        <p class="eyebrow">04 — Retainers &amp; time</p>
+        <h2 class="section__title">If a fixed project isn’t right.</h2>
+        <p class="section__lede">Useful for advisory work, ongoing product, or weeks where priorities keep moving.</p>
       </div>
 
       <div class="rate-list">
@@ -239,9 +319,9 @@
         </article>
         <article class="rate-row rate-row--featured reveal-child">
           <div class="rate-row__label">
-            <p class="rate-row__tag">Most booked</p>
+            <p class="rate-row__tag">Best for ongoing</p>
             <h3>Monthly retainer</h3>
-            <p>~80 hours reserved for ongoing product work.</p>
+            <p>~80 hours reserved for product work.</p>
           </div>
           <div class="rate-row__price">
             <span class="amount">GH¢28,000</span>
@@ -251,20 +331,17 @@
       </div>
     </section>
 
-    <section class="section process reveal" id="process">
-      <div class="section__head reveal-child">
-        <div>
-          <p class="eyebrow">Process</p>
-          <h2 class="section__title">Three steps. Clear ownership.</h2>
-        </div>
-        <p class="section__lede">From first call to handoff — without the theatre.</p>
+    <section class="section reveal" id="process">
+      <div class="section__intro reveal-child">
+        <p class="eyebrow">05 — How we work</p>
+        <h2 class="section__title">Three steps. Then we ship.</h2>
       </div>
 
       <ol class="steps">
         <li class="reveal-child">
           <span class="steps__num">01</span>
           <h3>Discovery</h3>
-          <p>Align on problem, constraints, and what done looks like.</p>
+          <p>Align on the problem, constraints, and what “done” looks like.</p>
         </li>
         <li class="reveal-child">
           <span class="steps__num">02</span>
@@ -273,18 +350,16 @@
         </li>
         <li class="reveal-child">
           <span class="steps__num">03</span>
-          <h3>Build &amp; ship</h3>
-          <p>Regular demos, async updates, and a clean handoff.</p>
+          <h3>Build &amp; handoff</h3>
+          <p>Regular demos, async updates, and clean ownership in your repos.</p>
         </li>
       </ol>
     </section>
 
-    <section class="section terms reveal" id="terms">
-      <div class="section__head reveal-child">
-        <div>
-          <p class="eyebrow">Terms</p>
-          <h2 class="section__title">How collaboration stays easy.</h2>
-        </div>
+    <section class="section reveal" id="terms">
+      <div class="section__intro reveal-child">
+        <p class="eyebrow">06 — Terms</p>
+        <h2 class="section__title">The practical stuff.</h2>
       </div>
 
       <dl class="terms-grid">
@@ -306,7 +381,7 @@
         </div>
         <div class="reveal-child">
           <dt>Availability</dt>
-          <dd>Response within one business day. Weekday hours.</dd>
+          <dd>I reply within one business day, weekday hours.</dd>
         </div>
         <div class="reveal-child">
           <dt>Rush</dt>
@@ -316,16 +391,14 @@
     </section>
 
     <section class="contact reveal" id="contact">
-      <div class="contact__panel reveal-child">
-        <p class="eyebrow">Contact</p>
-        <h2 class="contact__title">Ready when you are.</h2>
-        <p class="contact__lede">
-          Share the project type(s), rough size, and timeline — I’ll come back with a scoped range.
-        </p>
-        <div class="contact__actions">
-          <a class="btn btn--primary" href="mailto:vanessaa.aadjei@gmail.com?subject=Project%20inquiry">Email Vanessa</a>
-          <a class="contact__mail" href="mailto:vanessaa.aadjei@gmail.com">vanessaa.aadjei@gmail.com</a>
-        </div>
+      <p class="eyebrow reveal-child">07 — Contact</p>
+      <h2 class="contact__title reveal-child">Tell me what you’re building.</h2>
+      <p class="contact__lede reveal-child">
+        Send the type(s), rough size, and timeline. I’ll come back with a scoped range — usually within a day.
+      </p>
+      <div class="contact__actions reveal-child">
+        <a class="btn btn--solid" href="mailto:vanessaa.aadjei@gmail.com?subject=Project%20inquiry">Email Vanessa</a>
+        <a class="contact__mail" href="mailto:vanessaa.aadjei@gmail.com">vanessaa.aadjei@gmail.com</a>
       </div>
     </section>
   </main>
@@ -340,7 +413,7 @@
       <p class="sticky-estimate__label" id="sticky-label">Landing · Small</p>
       <p class="sticky-estimate__price" id="sticky-price">GH¢6,000 – GH¢12,000</p>
     </div>
-    <a class="btn btn--primary sticky-estimate__cta" href="#contact">Contact</a>
+    <a class="btn btn--solid sticky-estimate__cta" href="#contact">Contact</a>
   </aside>
 
   <script src="script.js"></script>
