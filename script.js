@@ -224,7 +224,9 @@ function calcTotals(size) {
 function setTypeActive(key, active) {
   document.querySelectorAll(`[data-type="${key}"]`).forEach((button) => {
     button.classList.toggle("is-active", active);
-    button.setAttribute("aria-pressed", active ? "true" : "false");
+    if (button.hasAttribute("aria-pressed")) {
+      button.setAttribute("aria-pressed", active ? "true" : "false");
+    }
   });
 }
 
@@ -350,7 +352,20 @@ function updateEstimate() {
 
 document.querySelectorAll("[data-type]").forEach((button) => {
   button.addEventListener("click", () => {
-    toggleType(button.getAttribute("data-type"));
+    const key = button.getAttribute("data-type");
+    if (button.classList.contains("work-card") && !button.hasAttribute("aria-hidden")) {
+      // Work cards focus one type, then jump to the estimator
+      [...selectedTypes].forEach((existing) => {
+        selectedTypes.delete(existing);
+        setTypeActive(existing, false);
+      });
+      selectedTypes.add(key);
+      setTypeActive(key, true);
+      updateEstimate();
+      document.getElementById("rates")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    toggleType(key);
   });
 });
 
@@ -379,7 +394,7 @@ function syncThemeColor() {
   const meta = document.querySelector('meta[name="theme-color"]');
   if (!meta) return;
   const dark = document.documentElement.getAttribute("data-theme") === "dark";
-  meta.setAttribute("content", dark ? "#141210" : "#e8e2d6");
+  meta.setAttribute("content", dark ? "#0e1c47" : "#ffffff");
 }
 
 function applyTheme(theme) {
@@ -472,8 +487,26 @@ function setupStickyEstimate() {
   }
 }
 
+function setupIntro() {
+  const intro = document.getElementById("intro");
+  const ready = () => document.body.classList.add("is-ready");
+
+  if (!intro || prefersReducedMotion) {
+    ready();
+    if (intro) intro.classList.add("is-done");
+    return;
+  }
+
+  ready();
+  window.setTimeout(() => {
+    intro.classList.add("is-done");
+    intro.remove();
+  }, 1100);
+}
+
 setupTheme();
 setupHeader();
+setupIntro();
 updateEstimate();
 observeReveals();
 setupStickyEstimate();
