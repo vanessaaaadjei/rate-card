@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Developer rate card for Vanessa Adjei — web and mobile project pricing in Ghana cedis." />
-  <meta name="theme-color" content="#e7eeea" />
+  <meta name="theme-color" content="#e8e2d6" />
   <title>Vanessa Adjei — Developer Rate Card</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Syne:wght@500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -20,43 +20,64 @@
 
   <div class="atmosphere" aria-hidden="true">
     <div class="atmosphere__wash"></div>
-    <div class="atmosphere__orb atmosphere__orb--a" data-parallax="0.03"></div>
-    <div class="atmosphere__orb atmosphere__orb--b" data-parallax="-0.02"></div>
+    <div class="atmosphere__bloom atmosphere__bloom--a"></div>
+    <div class="atmosphere__bloom atmosphere__bloom--b"></div>
+    <div class="atmosphere__grain"></div>
   </div>
 
-  <div class="scroll-progress" aria-hidden="true"><span class="scroll-progress__bar"></span></div>
-
-  <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme" title="Toggle theme">
-    <span class="theme-toggle__icon" aria-hidden="true"></span>
-    <span class="theme-toggle__label">Theme</span>
-  </button>
-
-  <header class="hero">
-    <p class="hero__meta">Rate card · 2026</p>
-
-    <h1 class="hero__brand">
-      <span class="hero__brand-line">Vanessa</span>
-      <span class="hero__brand-line">Adjei</span>
-    </h1>
-
-    <p class="hero__headline">Software developer for web and mobile products.</p>
-
-    <div class="hero__actions">
-      <a class="btn btn--primary" href="#rates">View rates</a>
+  <header class="topbar" id="site-header">
+    <a class="topbar__brand" href="#top">Vanessa Adjei</a>
+    <nav class="topbar__nav" aria-label="Primary">
+      <a href="#rates">Rates</a>
+      <a href="#engagement">Engage</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="topbar__end">
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme" title="Toggle theme">
+        <span class="theme-toggle__icon" aria-hidden="true"></span>
+      </button>
+      <a class="topbar__mail" href="mailto:vanessaa.aadjei@gmail.com">Email</a>
     </div>
   </header>
 
-  <main>
+  <main id="top">
+    <section class="hero">
+      <div class="hero__copy">
+        <p class="hero__meta">Developer · Rate card · 2026</p>
+        <h1 class="hero__brand">
+          Vanessa<br />Adjei
+        </h1>
+        <p class="hero__line">
+          Web and mobile products, priced with clarity — so you know where you stand before we write a line of code.
+        </p>
+        <a class="btn btn--primary" href="#rates">Explore rates</a>
+      </div>
+      <aside class="hero__aside" aria-label="At a glance">
+        <p class="hero__aside-label">Starting from</p>
+        <p class="hero__aside-price">GH¢6,000</p>
+        <p class="hero__aside-note">Landing · small</p>
+        <ul class="hero__chips">
+          <li>GH¢</li>
+          <li>Fixed or retained</li>
+          <li>30% to start</li>
+        </ul>
+      </aside>
+    </section>
+
     <section class="section rates reveal" id="rates">
-      <div class="section__intro reveal-child">
-        <h2 class="section__title">Project pricing</h2>
-        <p class="section__lede">Choose what you’re building and a size for a starting range. Final quotes follow a written scope.</p>
+      <div class="section__head reveal-child">
+        <div>
+          <p class="eyebrow">01 — Pricing</p>
+          <h2 class="section__title">Build a starting range.</h2>
+        </div>
+        <p class="section__lede">Pick every type that applies, then set the size. Final quotes lock to a written scope.</p>
       </div>
 
       <div class="estimator reveal-child" id="estimator">
         <div class="estimator__controls">
           <fieldset class="choice-set">
-            <legend>Project type <span class="choice-set__hint">Select all that apply</span></legend>
+            <legend>Project type <span class="choice-set__hint">multi-select</span></legend>
             <div class="choice-set__options" role="group" aria-label="Project types">
               <button type="button" class="choice is-active" data-type="landing" aria-pressed="true">Landing / marketing</button>
               <button type="button" class="choice" data-type="mvp" aria-pressed="false">MVP / web app</button>
@@ -202,9 +223,12 @@
     </section>
 
     <section class="section engagement reveal" id="engagement">
-      <div class="section__intro reveal-child">
-        <h2 class="section__title">Engagement models</h2>
-        <p class="section__lede">When a fixed project isn’t the right fit.</p>
+      <div class="section__head reveal-child">
+        <div>
+          <p class="eyebrow">02 — Engagement</p>
+          <h2 class="section__title">Other ways to work together.</h2>
+        </div>
+        <p class="section__lede">When a fixed project isn’t the right shape.</p>
       </div>
 
       <div class="rate-list">
@@ -232,6 +256,7 @@
 
         <article class="rate-row rate-row--featured reveal-child">
           <div class="rate-row__label">
+            <p class="rate-row__tag">Most booked</p>
             <h3>Monthly retainer</h3>
             <p>~80 hours reserved for ongoing product work.</p>
           </div>
@@ -244,40 +269,39 @@
     </section>
 
     <section class="section process reveal" id="process">
-      <div class="section__intro reveal-child">
-        <h2 class="section__title">How we work</h2>
-        <p class="section__lede">Simple process, clear ownership.</p>
+      <div class="section__head reveal-child">
+        <div>
+          <p class="eyebrow">03 — Process</p>
+          <h2 class="section__title">Three steps. No theatre.</h2>
+        </div>
+        <p class="section__lede">Clear ownership from first call to handoff.</p>
       </div>
 
       <ol class="steps">
         <li class="reveal-child">
-          <span class="steps__num">01</span>
-          <div>
-            <h3>Discovery</h3>
-            <p>Align on problem, constraints, and what done looks like.</p>
-          </div>
+          <span class="steps__num" aria-hidden="true">01</span>
+          <h3>Discovery</h3>
+          <p>Align on problem, constraints, and what done looks like.</p>
         </li>
         <li class="reveal-child">
-          <span class="steps__num">02</span>
-          <div>
-            <h3>Proposal</h3>
-            <p>Written scope with type, size, timeline, and price.</p>
-          </div>
+          <span class="steps__num" aria-hidden="true">02</span>
+          <h3>Proposal</h3>
+          <p>Written scope with type, size, timeline, and price.</p>
         </li>
         <li class="reveal-child">
-          <span class="steps__num">03</span>
-          <div>
-            <h3>Build &amp; ship</h3>
-            <p>Regular demos, async updates, and a clean handoff.</p>
-          </div>
+          <span class="steps__num" aria-hidden="true">03</span>
+          <h3>Build &amp; ship</h3>
+          <p>Regular demos, async updates, and a clean handoff.</p>
         </li>
       </ol>
     </section>
 
     <section class="section terms reveal" id="terms">
-      <div class="section__intro reveal-child">
-        <h2 class="section__title">Terms</h2>
-        <p class="section__lede">Straight talk so collaboration stays easy.</p>
+      <div class="section__head reveal-child">
+        <div>
+          <p class="eyebrow">04 — Terms</p>
+          <h2 class="section__title">How the collaboration stays easy.</h2>
+        </div>
       </div>
 
       <dl class="terms-grid">
@@ -308,14 +332,18 @@
       </dl>
     </section>
 
-    <section class="section contact reveal" id="contact">
-      <h2 class="contact__brand reveal-child">Vanessa Adjei</h2>
-      <p class="contact__headline reveal-child">Ready when you are.</p>
-      <p class="contact__lede reveal-child">Share the project type(s), rough size, and timeline — I’ll come back with a scoped range.</p>
-      <div class="contact__actions reveal-child">
-        <a class="btn btn--primary" href="mailto:vanessaa.aadjei@gmail.com?subject=Project%20inquiry">Email Vanessa</a>
+    <section class="contact reveal" id="contact">
+      <div class="contact__panel reveal-child">
+        <p class="eyebrow">05 — Contact</p>
+        <h2 class="contact__title">Ready when you are.</h2>
+        <p class="contact__lede">
+          Share the project type(s), rough size, and timeline — I’ll come back with a scoped range.
+        </p>
+        <div class="contact__actions">
+          <a class="btn btn--primary" href="mailto:vanessaa.aadjei@gmail.com?subject=Project%20inquiry">Email Vanessa</a>
+          <a class="contact__mail" href="mailto:vanessaa.aadjei@gmail.com">vanessaa.aadjei@gmail.com</a>
+        </div>
       </div>
-      <a class="contact__mail reveal-child" href="mailto:vanessaa.aadjei@gmail.com">vanessaa.aadjei@gmail.com</a>
     </section>
   </main>
 

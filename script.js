@@ -113,7 +113,6 @@ const noteEl = document.getElementById("estimate-note");
 const metaEl = document.getElementById("estimate-meta");
 const caveatEl = document.getElementById("estimate-caveat");
 const resultEl = document.querySelector(".estimator__result");
-const progressBar = document.querySelector(".scroll-progress__bar");
 const sizeRange = document.getElementById("size-range");
 const timelineFill = document.getElementById("timeline-fill");
 const timelineLabel = document.getElementById("timeline-label");
@@ -380,7 +379,7 @@ function syncThemeColor() {
   const meta = document.querySelector('meta[name="theme-color"]');
   if (!meta) return;
   const dark = document.documentElement.getAttribute("data-theme") === "dark";
-  meta.setAttribute("content", dark ? "#0f161c" : "#e7eeea");
+  meta.setAttribute("content", dark ? "#141210" : "#e8e2d6");
 }
 
 function applyTheme(theme) {
@@ -396,10 +395,10 @@ function applyTheme(theme) {
 }
 
 function setupTheme() {
-  if (!themeToggle) return;
   const saved = localStorage.getItem("ratecard-theme");
   applyTheme(saved === "dark" ? "dark" : "light");
 
+  if (!themeToggle) return;
   themeToggle.addEventListener("click", () => {
     const next =
       document.documentElement.getAttribute("data-theme") === "dark"
@@ -408,6 +407,18 @@ function setupTheme() {
     applyTheme(next);
     localStorage.setItem("ratecard-theme", next);
   });
+}
+
+function setupHeader() {
+  const header = document.getElementById("site-header");
+  if (!header) return;
+
+  const update = () => {
+    header.classList.toggle("is-scrolled", window.scrollY > 24);
+  };
+
+  window.addEventListener("scroll", update, { passive: true });
+  update();
 }
 
 function observeReveals() {
@@ -436,56 +447,6 @@ function observeReveals() {
   targets.forEach((el) => observer.observe(el));
 }
 
-function setupParallax() {
-  if (prefersReducedMotion) return;
-
-  const orbs = [...document.querySelectorAll("[data-parallax]")];
-  let pointerX = 0;
-  let pointerY = 0;
-  let currentX = 0;
-  let currentY = 0;
-  let start = performance.now();
-
-  window.addEventListener(
-    "pointermove",
-    (event) => {
-      pointerX = event.clientX / window.innerWidth - 0.5;
-      pointerY = event.clientY / window.innerHeight - 0.5;
-    },
-    { passive: true }
-  );
-
-  function render(now) {
-    currentX += (pointerX - currentX) * 0.08;
-    currentY += (pointerY - currentY) * 0.08;
-    const t = (now - start) / 1000;
-
-    orbs.forEach((orb, index) => {
-      const strength = Number(orb.getAttribute("data-parallax")) || 0.03;
-      const x = currentX * strength * 100 + Math.sin(t * 0.35 + index) * 1.2;
-      const y = currentY * strength * 100 + Math.cos(t * 0.28 + index * 1.4) * 1.6;
-      orb.style.transform = `translate3d(${x}vw, ${y}vh, 0)`;
-    });
-
-    requestAnimationFrame(render);
-  }
-
-  requestAnimationFrame(render);
-}
-
-function setupScrollProgress() {
-  if (!progressBar) return;
-
-  const update = () => {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    const value = max > 0 ? (window.scrollY / max) * 100 : 0;
-    progressBar.style.width = `${value}%`;
-  };
-
-  window.addEventListener("scroll", update, { passive: true });
-  update();
-}
-
 function setupStickyEstimate() {
   if (!stickyEstimate || !estimator) return;
 
@@ -512,8 +473,7 @@ function setupStickyEstimate() {
 }
 
 setupTheme();
+setupHeader();
 updateEstimate();
 observeReveals();
-setupParallax();
-setupScrollProgress();
 setupStickyEstimate();
