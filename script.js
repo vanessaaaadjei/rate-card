@@ -478,28 +478,28 @@ function setupQuotes() {
   const dots = [...stage.querySelectorAll(".quotes__dot")];
   const notes = [
     {
-      text: "She turned a messy brief into a product we could demo the same month — clear, calm, and exactly on scope.",
-      initials: "A.M.",
-      name: "A.M.",
-      role: "Founder · Harbor",
+      text: "Ernest Chemists Ltd — ecommerce app on Google Play for pharmacy products, prescription uploads, and doorstep delivery.",
+      initials: "01",
+      name: "Ernest Chemists",
+      role: "Google Play · live",
     },
     {
-      text: "Async updates, honest timelines, and a build that still feels good months later.",
-      initials: "K.O.",
-      name: "K.O.",
-      role: "Product lead · Pulse",
+      text: "Ahenfie Natural Spices — brand website at lynpens.com with product story, spice catalog, and mobile-first layout.",
+      initials: "02",
+      name: "Ahenfie Natural Spices",
+      role: "lynpens.com",
     },
     {
-      text: "We needed speed without sloppy work. That’s exactly what we got.",
-      initials: "N.T.",
-      name: "N.T.",
-      role: "Marketing · Northline",
+      text: "CommerceTrail — store manager overview with top stores, paid vs orders charts, and pending totals across locations.",
+      initials: "03",
+      name: "CommerceTrail",
+      role: "Mobile · monitoring",
     },
     {
-      text: "Payments, retries, webhooks — handled without drama. Rare.",
-      initials: "S.B.",
-      name: "S.B.",
-      role: "Ops · Ledger",
+      text: "Delivery app — dispatch jobs to riders, live tracking, and clear status from pickup through handoff.",
+      initials: "04",
+      name: "Delivery app",
+      role: "Mobile · logistics",
     },
   ];
 
@@ -796,18 +796,18 @@ function setupCommitStream() {
   if (!section || !rail) return;
 
   const commits = [
-    { hash: "a3f91c2", type: "feat", msg: "harbor: ship routing board v1", meta: "Accra · 09:14" },
-    { hash: "c81e04b", type: "fix", msg: "pulse: calm empty-state flicker", meta: "Accra · 11:02" },
-    { hash: "9d2bb17", type: "feat", msg: "northline: launch hero motion", meta: "Accra · 13:40" },
-    { hash: "e4c70aa", type: "chore", msg: "ledger: tighten webhook retries", meta: "Accra · 15:18" },
-    { hash: "12af8de", type: "feat", msg: "scope: write GH¢ estimate draft", meta: "Accra · 16:05" },
-    { hash: "77b0c31", type: "fix", msg: "api: handle MoMo timeout path", meta: "Accra · 17:22" },
-    { hash: "b9e156f", type: "docs", msg: "readme: handoff notes for Pulse", meta: "Accra · 18:01" },
-    { hash: "5f3ad90", type: "feat", msg: "mobile: push check-in reminders", meta: "Accra · 19:44" },
+    { hash: "a3f91c2", type: "feat", msg: "ernest-chemists: product catalog v1", meta: "Accra · 09:14" },
+    { hash: "c81e04b", type: "fix", msg: "ernest-chemists: checkout flow edge case", meta: "Accra · 11:02" },
+    { hash: "9d2bb17", type: "feat", msg: "lynpens: ship brand homepage", meta: "Accra · 13:40" },
+    { hash: "e4c70aa", type: "chore", msg: "lynpens: mobile layout polish", meta: "Accra · 15:18" },
+    { hash: "12af8de", type: "feat", msg: "commercetrail: order monitor home screen", meta: "Accra · 16:05" },
+    { hash: "77b0c31", type: "fix", msg: "commercetrail: alert threshold tuning", meta: "Accra · 17:22" },
+    { hash: "b9e156f", type: "feat", msg: "delivery: rider dispatch screen", meta: "Accra · 18:01" },
+    { hash: "5f3ad90", type: "feat", msg: "delivery: live tracking map", meta: "Accra · 19:44" },
     { hash: "0c8d2e1", type: "chore", msg: "ci: green build before handoff", meta: "Accra · 20:10" },
-    { hash: "d61a4fc", type: "feat", msg: "harbor: same-day dispatch filter", meta: "Accra · 21:03" },
-    { hash: "8a7e29b", type: "fix", msg: "ledger: duplicate charge guard", meta: "Accra · 21:47" },
-    { hash: "f02c15a", type: "feat", msg: "northline: mobile nav polish", meta: "Accra · 22:16" },
+    { hash: "d61a4fc", type: "feat", msg: "ernest-chemists: cart persistence", meta: "Accra · 21:03" },
+    { hash: "8a7e29b", type: "fix", msg: "delivery: handoff status sync", meta: "Accra · 21:47" },
+    { hash: "f02c15a", type: "docs", msg: "commercetrail: launch runbook", meta: "Accra · 22:16" },
   ];
 
   // Duplicate for seamless vertical loop
