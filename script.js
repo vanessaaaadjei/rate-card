@@ -104,6 +104,7 @@ let displayMax = 12000;
 let minFrame = null;
 let maxFrame = null;
 
+const quoteLinesEl = document.getElementById("quote-lines");
 const labelEl = document.getElementById("estimate-label");
 const totalLabelEl = document.getElementById("estimate-total-label");
 const minEl = document.getElementById("estimate-min");
@@ -304,6 +305,16 @@ function syncSticky(label, totalText) {
   if (stickyPrice) stickyPrice.textContent = totalText;
 }
 
+function syncQuoteLines(totals) {
+  if (!quoteLinesEl) return;
+  quoteLinesEl.innerHTML = totals.packs
+    .map((pack) => {
+      const [lo, hi] = pack.ranges[selectedSize];
+      return `<div class="invoice-line"><span>${pack.label}</span><span>${formatRange(lo, hi, totals.openEnded)}</span></div>`;
+    })
+    .join("");
+}
+
 function updateEstimate() {
   const totals = calcTotals(selectedSize);
   if (!totals.types.length || !labelEl || !noteEl || !metaEl) return;
@@ -314,20 +325,17 @@ function updateEstimate() {
   labelEl.textContent = `${totals.labels.join(" + ")} · ${sizeLabels[selectedSize]}`;
   if (totalLabelEl) {
     totalLabelEl.textContent =
-      totals.types.length > 1 ? "Starting total (before overlap)" : "Starting range";
+      totals.types.length > 1 ? "Estimated total (before overlap)" : "Estimated range";
   }
 
   animateMoney(minEl, displayMin, totals.min, totals.openEnded, false);
   animateMoney(maxEl, displayMax, totals.max, totals.openEnded, true);
 
+  syncQuoteLines(totals);
+
   if (breakdownEl) {
-    if (totals.types.length > 1) {
-      breakdownEl.hidden = false;
-      breakdownEl.textContent = totals.lines.join(" · ");
-    } else {
-      breakdownEl.hidden = true;
-      breakdownEl.textContent = "";
-    }
+    breakdownEl.hidden = true;
+    breakdownEl.textContent = "";
   }
 
   if (caveatEl) caveatEl.hidden = totals.types.length < 2;
@@ -478,27 +486,27 @@ function setupQuotes() {
   const dots = [...stage.querySelectorAll(".quotes__dot")];
   const notes = [
     {
-      text: "Ernest Chemists Ltd — ecommerce app on Google Play for pharmacy products, prescription uploads, and doorstep delivery.",
+      text: "Ernest Chemists Ltd — ecommerce app on Google Play for pharmacy products, prescription uploads, and doorstep delivery. Built for fast, often-repeat orders.",
       initials: "01",
       name: "Ernest Chemists",
       role: "Google Play · live",
     },
     {
-      text: "Ahenfie Natural Spices — brand website at lynpens.com with product story, spice catalog, and mobile-first layout.",
+      text: "Ahenfie Natural Spices — brand website at lynpens.com with product story and catalog, built mobile-first because most traffic arrives from a phone.",
       initials: "02",
       name: "Ahenfie Natural Spices",
       role: "lynpens.com",
     },
     {
-      text: "CommerceTrail — store manager overview with top stores, paid vs orders charts, and pending totals across locations.",
+      text: "CommerceTrail — store manager overview so operators stop chasing numbers by hand: top stores, paid vs pending, and daily totals across 22 locations.",
       initials: "03",
       name: "CommerceTrail",
       role: "Mobile · monitoring",
     },
     {
-      text: "Delivery app — dispatch jobs to riders, live tracking, and clear status from pickup through handoff.",
+      text: "ECL Rider App — dispatch, live tracking, and delivery-code verification, built to stay legible when a rider is one-handed on a bike.",
       initials: "04",
-      name: "Delivery app",
+      name: "ECL Rider App",
       role: "Mobile · logistics",
     },
   ];
@@ -802,11 +810,11 @@ function setupCommitStream() {
     { hash: "e4c70aa", type: "chore", msg: "lynpens: mobile layout polish", meta: "Accra · 15:18" },
     { hash: "12af8de", type: "feat", msg: "commercetrail: order monitor home screen", meta: "Accra · 16:05" },
     { hash: "77b0c31", type: "fix", msg: "commercetrail: alert threshold tuning", meta: "Accra · 17:22" },
-    { hash: "b9e156f", type: "feat", msg: "delivery: rider dispatch screen", meta: "Accra · 18:01" },
-    { hash: "5f3ad90", type: "feat", msg: "delivery: live tracking map", meta: "Accra · 19:44" },
+    { hash: "b9e156f", type: "feat", msg: "ecl-rider: rider dispatch screen", meta: "Accra · 18:01" },
+    { hash: "5f3ad90", type: "feat", msg: "ecl-rider: live tracking map", meta: "Accra · 19:44" },
     { hash: "0c8d2e1", type: "chore", msg: "ci: green build before handoff", meta: "Accra · 20:10" },
     { hash: "d61a4fc", type: "feat", msg: "ernest-chemists: cart persistence", meta: "Accra · 21:03" },
-    { hash: "8a7e29b", type: "fix", msg: "delivery: handoff status sync", meta: "Accra · 21:47" },
+    { hash: "8a7e29b", type: "fix", msg: "ecl-rider: handoff status sync", meta: "Accra · 21:47" },
     { hash: "f02c15a", type: "docs", msg: "commercetrail: launch runbook", meta: "Accra · 22:16" },
   ];
 
@@ -907,3 +915,6 @@ setupHighlighters();
 setupCommitStream();
 updateEstimate();
 setupStickyEstimate();
+
+const footerYear = document.getElementById("footer-year");
+if (footerYear) footerYear.textContent = String(new Date().getFullYear());
